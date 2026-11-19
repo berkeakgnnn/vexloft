@@ -100,11 +100,11 @@ const projects: WebProject[] = [
     id: "queenspalace",
     name: "Queens Palace",
     description:
-      "Saf mantık kraliçe bulmacası: her satıra, sütuna ve renk bölgesine bir kraliçe. 1.000 bölüm, 10 saray odası ve herkes için aynı Günlük Bulmaca. Tanıtım sitesinde 1. bölüm tarayıcıda oynanabiliyor.",
+      "Saf mantık kraliçe bulmacası: her satıra, sütuna ve renk bölgesine bir kraliçe. 1.000 bölüm, 10 saray odası ve herkes için aynı Günlük Bulmaca. Tanıtım sitesinde 1. bölüm tarayıcıda oynanabiliyor. iPhone'da App Store'da yayında.",
     badge: "iOS Oyun",
-    status: "building",
+    status: "live",
     tags: ["React Native", "Expo", "Next.js", "8 Dil"],
-    href: "https://queenspalace.vexloft.com",
+    href: "https://apps.apple.com/app/id6818169394",
     visual: {
       kind: "browser",
       image: "/projects/queenspalace-site.jpg",
@@ -139,6 +139,36 @@ const projects: WebProject[] = [
       kind: "browser",
       image: "/projects/loc.jpg",
       url: "loc.vexloft.com",
+    },
+  },
+  {
+    id: "blobs",
+    name: "Blobs vs Humans",
+    description:
+      "Piksel sanatlı şerit savunma oyunu. Uçan dairen bir tarlaya düştü ve komşular dirgenle geliyor. Beş şeritte blob'larını diz; her blob karşılaştığı insanı inceliyor ve üstüne ikinci bir kopya bırakınca onun gücünü kazanıyor. Beş dünyada 24 blob, ek paketler isteğe bağlı. iPhone için App Store'a hazırlanıyor.",
+    badge: "iOS Oyun",
+    status: "building",
+    tags: ["React Native", "Expo", "Skia", "Piksel Sanat"],
+    href: "https://blobsvshumans.vexloft.com",
+    visual: {
+      kind: "browser",
+      image: "/projects/blobs-site.jpg",
+      url: "blobsvshumans.vexloft.com",
+    },
+  },
+  {
+    id: "hollowcall",
+    name: "Hollowcall",
+    description:
+      "Kulaklık için tasarlanmış, baştan sona seslendirilmiş korku hikâyesi. Harlow State Forest'ta kaybolan bir belgesel ekibini arıyorsun; ormandaki şey duyduğu her sesi öğrenip sana o sesle sesleniyor. Hangisine cevap vereceğin, kime güveneceğin senin seçimin: 55 farklı son. Altyazı ve menüler dokuz dilde. iPhone için yakında.",
+    badge: "iOS Oyun",
+    status: "building",
+    tags: ["React Native", "Expo", "Seslendirme", "55 Son", "9 Dil"],
+    href: "https://hollowcall.vexloft.com",
+    visual: {
+      kind: "browser",
+      image: "/projects/hollowcall-site.jpg",
+      url: "hollowcall.vexloft.com",
     },
   },
   {

@@ -19,7 +19,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     name: "Queens Palace",
     category: "Mobil oyun + site",
     description:
-      "Saf mantık kraliçe bulmacası. 1.000 bölüm, 10 saray odası, herkes için aynı Günlük Bulmaca.",
+      "Saf mantık kraliçe bulmacası. 1.000 bölüm, 10 saray odası, herkes için aynı Günlük Bulmaca. App Store'da yayında.",
     url: "https://queenspalace.vexloft.com",
     domain: "queenspalace.vexloft.com",
     desktop: "/showcase/queenspalace-desktop.jpg",
@@ -78,6 +78,32 @@ export const showcaseProjects: ShowcaseProject[] = [
     mobile: "/showcase/loc-mobile.jpg",
     accent: "#3dd6de",
     glow: "rgba(0, 124, 137, 0.45)",
+  },
+  {
+    id: "blobs",
+    name: "Blobs vs Humans",
+    category: "iOS oyun + site",
+    description:
+      "Piksel sanatlı şerit savunma oyunu. Uçan dairen bir tarlaya düştü, komşular dirgenle geliyor. 24 blob dizip insanların numaralarını öğren, herkesi eve götür. Yakında iPhone'da.",
+    url: "https://blobsvshumans.vexloft.com",
+    domain: "blobsvshumans.vexloft.com",
+    desktop: "/showcase/blobs-desktop.jpg",
+    mobile: "/showcase/blobs-mobile.jpg",
+    accent: "#f2e08a",
+    glow: "rgba(45, 212, 191, 0.35)",
+  },
+  {
+    id: "hollowcall",
+    name: "Hollowcall",
+    category: "iOS oyun + site",
+    description:
+      "Kulaklık için tasarlanmış, seslendirmeli korku hikâyesi. Ormandaki şey duyduğu sesleri taklit edip sana adınla sesleniyor; kime cevap vereceğine sen karar veriyorsun. 55 son. Yakında iPhone'da.",
+    url: "https://hollowcall.vexloft.com",
+    domain: "hollowcall.vexloft.com",
+    desktop: "/showcase/hollowcall-desktop.jpg",
+    mobile: "/showcase/hollowcall-mobile.jpg",
+    accent: "#e8692e",
+    glow: "rgba(232, 105, 46, 0.32)",
   },
   {
     id: "astra",
