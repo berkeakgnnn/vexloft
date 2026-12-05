@@ -359,13 +359,14 @@ export const extraSections: ExtraSection[] = [
           ["Sürpriz", "Cevap beklentiyi tersine çeviriyor", "Cevap ilginç ama tahmin edilebilir", "Herkesin bildiği cevap"],
           ["Komik an", "Kadro ya da figüran için doğal bir şaka var", "Şaka var ama zayıf", "Şakayı zorla sokmak gerekiyor"],
           ["Kille anlatım", "Birkaç kesit maketle, Whyley'nin sayfalarıyla çizilir", "Birkaç zor sahne var", "Kalabalık ya da karmaşık sahne ister"],
-          ["Tazelik", "Üç platformda son 12 ayda 0–3 benzer video", "4–8 video", "8'den fazla"],
+          ["Tazelik", "Son 12 ayda 100 binden fazla izlenen benzer video yok", "1–2 böyle video", "3 ve üstü"],
         ],
       },
       {
         kind: "list",
         heading: "Taze açı ve gruplar",
         items: [
+          "Tazelik neden değişti: ilk kural (üç platformda toplam 0–3 benzer video) 1. turda 47 konunun hepsine 0 verdi, çünkü gündelik sorular kopya videolarla dolu. 1. tur tur içi sıralamayla puanlandı (en az doymuş üçte bir 2, orta 1, en doymuş 0); 2. turdan itibaren yalnız 100 binden fazla izlenen rakip videolar sayılır.",
           "Taze açı: doymuş bir konuda bizim taze bir açımız varsa (örnek: Penny'nin kare pencereyi denemesi) tazelik puanına +1 (en çok 2). Tazelik tek başına bir konuyu batıramaz.",
           "Gruplar: Güçlü 9–12 · Orta 6–8 · Zayıf 0–5. Hepsi görünür; Fatih istediği gruptan seçer.",
           "Etiketler: kalıp (Why / How it works / What if) ve alan (vücut, yolculuk, yemek…). Arka arkaya aynı kalıp ya da alandan bölüm planlanmaz.",
