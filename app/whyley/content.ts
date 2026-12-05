@@ -211,8 +211,30 @@ export const colors = {
     "Etiket (label): kesit ve diyagramlarda krem etiket üstüne mürekkep yazı.",
     "Ekran yazısında emoji yok; başlık en fazla bir emoji ile bitebilir.",
     "Tek işaret: ring-hot elle çizilmiş halka. Ok, emoji ya da çıkartma yok.",
-    "Kapak: bir sahne karesi + 2–3 kelimelik kapak başlığı + nesne üzerinde halka + alt ortada küçük kil V rozeti.",
+    "Kapak: bir sahne karesi + 2–3 kelimelik kapak başlığı + nesne üzerinde halka. Kapakta V rozeti yok; kil V her bölümü kapatır.",
   ],
+};
+
+export const covers = {
+  lead: "Kapaklar kanal ızgarasında, aramada ve Shorts rafında görünür; akış ise videonun ilk karesini oynatır. Bu yüzden kapak ile videonun ilk karesi aynı resimdir ve aynı özenle yapılır.",
+  rules: [
+    "Boyut ve yükleme: 1080×1920 (9:16) JPG, 2 MB altı; YouTube Studio'dan yüklenir (İçerik → Shorts → düzenle → Küçük resim). YouTube'un küçük resim A/B testi Shorts'ta çalışmaz; bu yüzden kapak, film3d/tools/whyley_cover.py'nin yazdığı küçük boyut kontrolüyle seçilir (tam boyut, kanal ızgarası, başlığın üstüne bindiği Shorts rafı).",
+    "Dürüst: kapak videoda gerçekten olan bir andır, çoğunlukla komik an. Videonun vermediği bir sahne ya da vaat asla olmaz.",
+    "Kompozisyon: tek sahne; kahraman nesne ortadaki üçte birde büyük; ona bakan ya da dokunan, güçlü ifadeli (şaşkınlık, merak, utanç) tek yüz. En çok iki karakter. Whyley her kapakta var (omuzda, pervazda, masada), böylece kanal ızgarası tek bir gösteri gibi okunur.",
+    "Kelimeler: 2–3 kelime, kapak başlığı stili (Lilita One, büyük harf, krem dolgu ve tek brand-lilac kelime, 14 px mürekkep kontur ve mürekkep gölge); üst üçte birde ortalı, y = 150'den başlar, en çok iki satır. Videonun başlığını tekrar etmez; şakayı ya da boşluğu kışkırtır (\"NOT FOR SNIFFING\", \"TINY HOLE?\").",
+    "Boş bırak: üst 150 px ve alt dörtte bir önemli hiçbir şey taşımaz (YouTube başlığı ve izlenme sayısını bunların üstüne koyar).",
+    "Halka: kahraman nesnenin çevresinde ring-hot elle çizilmiş halka, videodakiyle aynı.",
+    "Renk: bölümün doygun arka planı kelimelerin arkasındaki üst üçü doldurur; özne sıcak kil; baskın renk asla bej ya da kahverengi değil.",
+    "Her seferinde aynı: kelime konumu, boyutu ve yazı tipi her kapakta aynıdır; kanal ızgarası bir dizi gibi görünür.",
+    "Rozet yok: kil V kapakta bulunmaz (raftaki başlık örterdi); her bölümü o kapatır.",
+    "Nasıl yapılır: önce kapak kompozisyonu olarak sabit kare üretilir (üst üçte bir kelimeler için boş arka plan), sonra film3d/tools/whyley_cover.py ile kelimeler, halka ve başlık kontrolü eklenir.",
+  ],
+  examples: [
+    { tag: "A", title: "NOT FOR SNIFFING", note: "şakayı tetikler", img: { src: "/whyley/cover-a.jpg", w: 900, h: 1600, alt: "Kapak A: NOT FOR SNIFFING" } as Img },
+    { tag: "B", title: "TINY HOLE?", note: "merak boşluğu açar", img: { src: "/whyley/cover-b.jpg", w: 900, h: 1600, alt: "Kapak B: TINY HOLE?" } as Img },
+  ],
+  check: { src: "/whyley/cover-check.jpg", w: 1600, h: 1489, alt: "Kapak A için küçük boyut kontrol sayfası: tam boyut, kanal ızgarası ve Shorts rafı" } as Img,
+  checkNote: "Küçük boyut kontrol sayfası (kapak A): tam boyut, kanal ızgarası ve Shorts rafı.",
 };
 
 export const rules = {

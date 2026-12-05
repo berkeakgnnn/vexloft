@@ -1,6 +1,6 @@
 import Image from "next/image";
 import {
-  cast, channel, colors, extraSections, extras, hand, host, rules, sets,
+  cast, channel, colors, covers, extraSections, extras, hand, host, rules, sets,
   type Img,
 } from "./content";
 
@@ -73,7 +73,7 @@ export default function WhyleyPage() {
           <p className="mt-8 max-w-3xl">{channel.intro}</p>
           <p className="mt-3 max-w-3xl rounded-[20px] border-[3px] border-[#1B1230] bg-[#FFF3DF] p-4 font-bold">{channel.showInOneLine}</p>
           <nav aria-label="Bölümler" className="mt-6 flex flex-wrap gap-2 text-sm font-extrabold">
-            {[["whyley","Whyley"],["el","El"],["kadro","Kadro"],["figuranlar","Figüranlar"],["setler","Setler"],["renkler","Renkler ve yazı"],["kurallar","Kurallar"],["senaryo","Senaryo hattı"]].map(([id,l]) => (
+            {[["whyley","Whyley"],["el","El"],["kadro","Kadro"],["figuranlar","Figüranlar"],["setler","Setler"],["renkler","Renkler ve yazı"],["kapak","Kapak"],["kurallar","Kurallar"],["senaryo","Senaryo hattı"]].map(([id,l]) => (
               <a key={id} href={`#${id}`} className="rounded-full border-2 border-[#1B1230] bg-[#FFF3DF] px-3 py-1">{l}</a>
             ))}
           </nav>
@@ -194,6 +194,21 @@ export default function WhyleyPage() {
         </div>
         <h3 style={{ fontFamily: F_DISPLAY }} className="mb-4 mt-10 text-3xl">{colors.screenTitle}</h3>
         <List items={colors.screenRules} />
+      </Section>
+
+      {/* Kapak */}
+      <Section id="kapak" eyebrow="Thumbnail" title="Kapak (thumbnail)" tone="sun">
+        <p className="mb-6 max-w-3xl">{covers.lead}</p>
+        <div className="grid grid-cols-2 gap-4 sm:gap-8">
+          {covers.examples.map((e) => (
+            <figure key={e.tag} className="mx-auto w-full max-w-[360px]">
+              <Pic img={e.img} sizes="(min-width:640px) 360px, 50vw" />
+              <figcaption className="mt-3 text-center text-sm font-extrabold sm:text-base"><span style={{ fontFamily: F_DISPLAY }} className="mr-1 text-xl text-[#7C3AED]">{e.tag} ·</span>{e.title}<br /><span className="font-bold opacity-70">({e.note})</span></figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-8"><List items={covers.rules} /></div>
+        <figure className="mt-8 mx-auto max-w-2xl"><Pic img={covers.check} sizes="(min-width:768px) 672px, 100vw" /><figcaption className="mt-3 text-center text-sm font-bold">{covers.checkNote}</figcaption></figure>
       </Section>
 
       {/* 8. Kurallar */}
