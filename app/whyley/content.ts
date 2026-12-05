@@ -90,6 +90,8 @@ export const cast = {
         "Soruyu sorar ve bariz yanlışı yapar (deliği koklamak gibi). Komik anların taşıyıcısı.",
       move: "Kendi ayağına takılıp düşmek.",
       violet: "Mor saç tokası",
+      voice: "ElevenLabs sesi: otuzlu yaşların başı, neşeli, meraklı, kolay kıkırdayan, tarafsız Amerikan aksanı. Yalnızca kısa replikler.",
+      voiceId: "wzlC74s3aruwVnxYPoYN",
       note: "Kazağı bej olduğu için kadrajda arka plan ve saçı rengi taşımalıdır.",
       sheet: { src: "/whyley/penny-sheet.jpg", w: 1600, h: 1074, alt: "Penny karakter sayfası" } as Img,
     },
@@ -102,6 +104,8 @@ export const cast = {
       role2: "Tam bir özgüvenle açıklar, gerçekler tarafından düzeltilir.",
       move: "Düzeltilince papyonun yanındaki yakasını tuhaf bir sırıtışla çeker; kilden bir ter damlası belirir.",
       violet: "Mor papyon",
+      voice: "ElevenLabs sesi: kırklı yaşlar, kendini beğenmiş, titiz, zengin orta-kalın ton, rafine İngiliz RP aksanı. Yalnızca kısa replikler; kendinden emin yanlış cümlesi çoğu zaman şakanın kendisi.",
+      voiceId: "c0X1zvddlBbBW6uyGLTx",
       note: "",
       sheet: { src: "/whyley/nigel-sheet.jpg", w: 1600, h: 1074, alt: "Nigel karakter sayfası" } as Img,
     },
@@ -114,6 +118,8 @@ export const cast = {
       role2: "Bir kaşını kaldırır ve izleyicinin yerine tepki verir.",
       move: "Kolları kavuşturup doğrudan kameraya bakar.",
       violet: "Mor saat (sol bilek)",
+      voice: "Hiç konuşmaz; sessizliği şakanın parçası.",
+      voiceId: "",
       note: "",
       sheet: { src: "/whyley/sam-sheet.jpg", w: 1600, h: 1074, alt: "Sam karakter sayfası" } as Img,
     },
@@ -157,7 +163,7 @@ export const sets = {
   lead: "5 Aralık 2026'da verilen karar: varsayılan set \"kesit maket\". Mekânın dolap evi gibi kesilip açılmış bir dilimi, doygun bir arka planın önünde.",
   decision: [
     { label: "Varsayılan", text: "Kesit maket." },
-    { label: "Tam detaylı set", text: "Yalnızca açılış ve geniş planlarda." },
+    { label: "Tam detaylı set", text: "Yalnızca açılışta ya da 1–2 saniyelik geniş planda; detay arttıkça karakter tutarlılığı bozulur." },
     { label: "Sade maket", text: "Yakın planlarda ve Whyley'nin açıklama sayfalarında." },
   ],
   reason: "Neden: parlak, temiz arka planlar performans yapıyor; detay karakter tutarlılığını bozuyor.",
@@ -167,7 +173,7 @@ export const sets = {
     { tag: "C", title: "Tam set", note: "Yalnızca açılış ve geniş planlar", img: { src: "/whyley/set-c.jpg", w: 669, h: 1200, alt: "Set örneği C: tam detaylı set" } as Img },
   ],
   backdropRules: [
-    "Arka plan: set-sky, set-sun ya da set-teal; düz ya da aynı tonun yumuşak dikey geçişi. Öznenin arkasında en fazla bir sahne katmanı.",
+    "Arka plan: set-sky, set-sun ya da set-teal; düz ya da aynı tonun yumuşak dikey geçişi. Kesit maketin çevresinde en fazla birkaç kil aksesuar (örneğin bulutlar). Doygun arka plan korunur.",
     "Özne: kahraman nesne ya da karakter kadraj yüksekliğinin %50–60'ını doldurur, ortalanmış, yakın çekim. Serin arka planlara karşı sıcak killer (clay-coral, clay-pink, clay-cream).",
     "Her sahnede bir brand-violet kil detayı bulunur. Kil V her bölümü kapatır.",
     "Kadrajın baskın rengi asla bej ya da kahverengi olmaz.",
@@ -222,6 +228,7 @@ export const rules = {
   content: [
     "Anlatım İngilizce, Whyley'nin kendi sesiyle. İzleyiciyle konuşulur (\"your airplane window\", \"you've seen this\"). Kısa cümleler, 6–12 kelime, cümle başına tek bilgi.",
     "Soruyla aç: asla \"Hey guys\" ya da kanal adıyla değil. İlk söylenen kelimeler ile kanca yazısı aynı soruyu sorar.",
+    "Penny ve Nigel kısa replik atar; bölüm başına toplam en fazla iki konuşan plan, replik en fazla 8 kelime. Sam hiç konuşmaz. Geri kalan her şey Whyley'nin anlatımıdır.",
     "Bölüm başına en az bir komik an (bir karakter yanlış, bariz şeyi yapar: deliği koklamak gibi).",
     "Gerçek mağdurlarla ya da gerçek kişilerle asla alay edilmez.",
     "Bilgiler anlatım kaydedilmeden önce iki kaynakla doğrulanır; emin olunmayan sayılar söylenmez.",
@@ -247,13 +254,182 @@ export const rules = {
   ],
 };
 
-// Placeholder for later sessions: sections added here are rendered after the
-// built-in ones, e.g. "Konu ve senaryo hattı".
+// Sections rendered after the built-in ones. Source: docs/konu-ve-senaryo-rehberi.md
+// (Sürüm 1 · 5 Aralık 2026). Add new sections by appending to `extraSections`.
+export type Block =
+  | { kind: "table"; heading: string; head: string[]; rows: string[][]; note?: string }
+  | { kind: "list"; heading: string; items: string[] }
+  | { kind: "ordered"; heading: string; items: string[] }
+  | { kind: "text"; heading: string; text: string };
+
 export type ExtraSection = {
   id: string;
   eyebrow: string;
   title: string;
   intro?: string;
-  items: { title: string; text: string }[];
+  blocks: Block[];
 };
-export const extraSections: ExtraSection[] = [];
+
+export const extraSections: ExtraSection[] = [
+  {
+    id: "senaryo",
+    eyebrow: "Sürüm 1 · 5 Aralık 2026",
+    title: "Konu ve senaryo hattı",
+    intro:
+      "Her bölümün konusu ve senaryosu bu hattan geçer: konu avı, puan kartı, konu panosu, senaryo odası. Her karar Fatih ile birlikte onaylandı.",
+    blocks: [
+      {
+        kind: "table",
+        heading: "Onaylı kararlar",
+        head: ["Konu", "Karar"],
+        rows: [
+          ["İzleyici", "Genel izleyici (13+), aile dostu ama \"çocuklara özel\" değil. Mizah iki katmanlı: çocuk görsel şakaya güler, yetişkin iğneli lafı yakalar."],
+          ["Mizah", "Her bölümde en az bir fiziksel kil şakası (yalnız kilin yapabileceği: burun uzar, kopar, ters takılır) + Whyley'nin bir iki iğneli lafı. Absürt \"ya olsaydı\" anları yalnızca konu el verirse."],
+          ["Konuşma", "Whyley anlatıcı. Penny ve Nigel kısa replik atar; bölüm başına en fazla iki konuşan plan. Sam hiç konuşmaz (bu da onun şakası)."],
+          ["Set", "Varsayılan B, kesit maket. C, tam set yalnız açılış ve geniş planlarda. A, sade maket yakın planlarda ve Whyley'nin anlatım sayfalarında. Gerekçe: canlı ve sade fon tutuyor; detay arttıkça karakter tutarlılığı bozuluyor."],
+          ["Konu sunumu", "Toplu konu panosu: her turda 40 civarı aday; Fatih seçer."],
+          ["Konu avı", "Claude yürütür, yardımcı ajanlarla. Beyin fırtınası ChatGPT'de değil, claude.ai'de (Chrome, yeni sohbet)."],
+          ["Platformlar", "İlham ve doygunluk için YouTube Shorts, TikTok, Instagram Reels."],
+        ],
+      },
+      {
+        kind: "table",
+        heading: "1. Konu avı (bir tur): üç kaynak paralel çalışır",
+        head: ["Kaynak", "Ne alınır", "Kim, nasıl"],
+        rows: [
+          ["Reddit merak toplulukları (explainlikeimfive, NoStupidQuestions, askscience, todayilearned) + Google \"insanlar şunu da soruyor\"", "İnsanların gerçekten sorduğu \"neden / nasıl\" soruları", "Soru avcısı ajan; site otomatik okumayı engellerse Claude Chrome'dan bakar"],
+          ["YouTube Shorts, TikTok, Instagram Reels'te tutan hesaplar (Zack D. Films, Segment Zero ve benzerleri)", "Kalıp, konu değil: hangi nesne, cevaptaki sürpriz ne, başlık nasıl kurulmuş", "Claude, Chrome'dan"],
+          ["claude.ai, yeni sohbet", "Dört kimlikle soru yağmuru", "Claude, Chrome'dan"],
+        ],
+      },
+      {
+        kind: "text",
+        heading: "claude.ai kimlikleri",
+        text: "Meraklı 10 yaşında çocuk · bilgi yarışması sunucusu · her şeyi söken bir mühendis · sakar bir yetişkin. Her kimlik sekiz alandan soru yazar: gündelik nesneler, vücut, yolculuk, yemek, hayvanlar, ev, spor, şehir. Sohbete kanalımız anlatılmaz; amaç bizim gibi düşünmeyen taze fikir.",
+      },
+      {
+        kind: "ordered",
+        heading: "Birleştirme (Claude)",
+        items: [
+          "Aynı soruları teke indir.",
+          "Cevabı iki bağımsız kaynakla doğrula.",
+          "Doygunluğa bak: her platformda sorunun 2–3 farklı yazılışını ara, son 12 ayda çıkan benzer videoları say.",
+          "Her adaya bir komik an fikri yaz (hangi karakter ne yapar, hangi figüran girer) ve mekânını (hangi kesit maket) belirle.",
+          "Puan kartıyla puanla, panoya koy. Çıktı: turda 40 civarı aday.",
+        ],
+      },
+      {
+        kind: "list",
+        heading: "2. Puan kartı: kesin eleme yalnızca iki durumda",
+        items: [
+          "Cevap iki bağımsız kaynakla doğrulanamıyor.",
+          "Konu, gerçek kurbanlarla ya da bir trajediyle dalga geçmeyi gerektiriyor.",
+          "Elenenler silinmez: panoda \"Elenenler\" sekmesinde gerekçesiyle durur; yeni kaynak bulunursa geri döner.",
+        ],
+      },
+      {
+        kind: "table",
+        heading: "Altı ölçüt, her biri 0–2 puan, toplam 12",
+        head: ["Ölçüt", "2 puan", "1 puan", "0 puan"],
+        rows: [
+          ["Kanca", "Soru tek cümle, ilk saniyede \"gerçekten, neden?\" dedirtiyor", "Merak uyandırıyor ama uzun", "Açıklama gerektiriyor"],
+          ["Tek nesne", "İlk karede gösterilecek somut bir şey var", "Nesne var ama küçük ya da belirsiz", "Soyut fikir"],
+          ["Sürpriz", "Cevap beklentiyi tersine çeviriyor", "Cevap ilginç ama tahmin edilebilir", "Herkesin bildiği cevap"],
+          ["Komik an", "Kadro ya da figüran için doğal bir şaka var", "Şaka var ama zayıf", "Şakayı zorla sokmak gerekiyor"],
+          ["Kille anlatım", "Birkaç kesit maketle, Whyley'nin sayfalarıyla çizilir", "Birkaç zor sahne var", "Kalabalık ya da karmaşık sahne ister"],
+          ["Tazelik", "Üç platformda son 12 ayda 0–3 benzer video", "4–8 video", "8'den fazla"],
+        ],
+      },
+      {
+        kind: "list",
+        heading: "Taze açı ve gruplar",
+        items: [
+          "Taze açı: doymuş bir konuda bizim taze bir açımız varsa (örnek: Penny'nin kare pencereyi denemesi) tazelik puanına +1 (en çok 2). Tazelik tek başına bir konuyu batıramaz.",
+          "Gruplar: Güçlü 9–12 · Orta 6–8 · Zayıf 0–5. Hepsi görünür; Fatih istediği gruptan seçer.",
+          "Etiketler: kalıp (Why / How it works / What if) ve alan (vücut, yolculuk, yemek…). Arka arkaya aynı kalıp ya da alandan bölüm planlanmaz.",
+        ],
+      },
+      {
+        kind: "list",
+        heading: "3. Konu panosu: aday kartı",
+        items: [
+          "Soru: İngilizce, başlık hâli (\"Why is there a tiny hole in airplane windows?\")",
+          "Kısa cevap: Türkçe, 2 cümle",
+          "Komik an ve hangi kadro üyesi ya da figüran",
+          "Mekân: hangi kesit maket",
+          "Puan: toplam ve altı ölçütün dökümü",
+          "Doygunluk: YouTube / TikTok / Instagram sayıları",
+          "İki kaynak linki",
+          "Claude'un tek cümlelik yorumu",
+          "Tur ve tarih",
+        ],
+      },
+      {
+        kind: "text",
+        heading: "Panonun düzeni ve Fatih'in seçimi",
+        text: "Ayrı bir sayfa (claude.ai artifact); her tur yeni adaylar aynı panoya eklenir, eskiler kalır. Güçlü / Orta / Zayıf / Elenenler sekmeleri, kalıba ve alana göre süzme. Fatih karta \"Seç\" der, isterse not düşer (\"bunu Sam'le yap\"). Seçimler ve notlar sayfanın kendi veritabanında durur; Claude oradan okur. Seçilenler \"Sıradaki bölümler\" listesine düşer, senaryoya buradan sırayla geçilir.",
+      },
+      {
+        kind: "text",
+        heading: "4. Senaryo odası: bilgi notu",
+        text: "Konunun 5–8 doğrulanmış maddesi, her biri kaynaklı. Emin olunmayan sayı ve iddialar ayrı bir \"söylenmeyecekler\" listesinde.",
+      },
+      {
+        kind: "table",
+        heading: "İskelet (30–45 sn; anlatım 85–110 kelime)",
+        head: ["Süre", "Ne olur"],
+        rows: [
+          ["0–1 sn", "El, kil topu sete vurur, top bölümün nesnesine dönüşür; soru ekranda (hook yazısı)"],
+          ["1–4 sn", "Whyley soruyu sorar (kanca); ekranda konuşan plan"],
+          ["4–12 sn", "Komik an: fiziksel kil şakası, kadrodan biri"],
+          ["12–30 sn", "Cevap: 3–5 hızlı vuruş, her 2–3 saniyede yeni plan; Whyley kapağını açar, kesit ve diyagram sayfalardan çıkar; figüranlar konuya göre girer; araya Whyley'nin bir iki iğneli lafı"],
+          ["30–38 sn", "Ödül: cevap kancayı kapatır, baştaki şakaya geri dönülür (callback)"],
+          ["Son (~3 sn)", "Whyley ekranda \"Stay wily.\"; el sahneyi ezip topa çevirir, top V'ye döner"],
+        ],
+      },
+      {
+        kind: "ordered",
+        heading: "Dört yazım turu",
+        items: [
+          "Claude tam metni yazar: plan listesi, mekân, replikler, anlatım, ekran yazısı.",
+          "claude.ai (Chrome, temiz sohbet): \"bu şakaları daha komik yap, her birine üç alternatif ver.\"",
+          "Eleştirmen ajan: sıkılgan bir 13 yaşındaki gibi okur; \"burada kaydırırdım\", \"bunu anlamadım\", \"bu bilgi yanlış\" notları düşer.",
+          "Claude birleştirir: ikinci taslak.",
+        ],
+      },
+      {
+        kind: "table",
+        heading: "Senaryonun biçimi",
+        head: ["#", "Süre", "Set (A/B/C) ve mekân", "Görüntü", "Ses (anlatım / replik / efekt)", "Ekran yazısı"],
+        rows: [],
+        note: "Tablonun altında: kullanılan kadro ve figüranlar, müzik ruh hâli (tema / merak / neşeli / gerilim), kaynaklar. Metin ve plan listesi tek sayfada Fatih'e gelir; bu aşamada görsel üretilmemiştir, para harcanmamıştır. Onaydan sonra üretime geçilir.",
+      },
+      {
+        kind: "list",
+        heading: "Mizah kuralları",
+        items: [
+          "Şaka karakterden doğar: Penny sakar ve bariz yanlışı yapar; Nigel kendinden emin şekilde yanılır ve düzeltilir; Sam kayıtsız, konuşmaz, kameraya bakar.",
+          "Komik kelime cümlenin sonuna gelir. Şaka açıklanmaz. Genel değil somut şaka.",
+          "Figüran şakası konuya ait olur (pilotun anonsu, doktorun teşhisi).",
+          "Her bölümde herkes olmak zorunda değil: Whyley + bir ya da iki kadro üyesi + 0–2 figüran.",
+          "Gerçek kişilerle ve kurbanlarla dalga geçilmez; aşağı değil yukarı ya da absürde vurulur.",
+        ],
+      },
+      {
+        kind: "list",
+        heading: "Konuşma kuralları",
+        items: [
+          "Whyley: anlatıcı; ekranda konuştuğu planlar açılış sorusu ve \"Stay wily.\"",
+          "Penny ve Nigel: bölüm başına toplam en fazla iki konuşan plan, replik en fazla 8 kelime.",
+          "Sam: hiç konuşmaz.",
+          "Penny ve Nigel'in sesleri ElevenLabs Voice Design ile tasarlanır, yalnız onlar için kullanılır.",
+        ],
+      },
+      {
+        kind: "text",
+        heading: "İnsan kararında kalanlar",
+        text: "Konu seçimi, olgu doğrulamasının son kontrolü, senaryo onayı, ilk kare ve kapak onayı, yükleme: Fatih. Otomasyon üretimi hızlandırır, bu kararları almaz.",
+      },
+    ],
+  },
+];

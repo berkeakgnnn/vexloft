@@ -73,7 +73,7 @@ export default function WhyleyPage() {
           <p className="mt-8 max-w-3xl">{channel.intro}</p>
           <p className="mt-3 max-w-3xl rounded-[20px] border-[3px] border-[#1B1230] bg-[#FFF3DF] p-4 font-bold">{channel.showInOneLine}</p>
           <nav aria-label="Bölümler" className="mt-6 flex flex-wrap gap-2 text-sm font-extrabold">
-            {[["whyley","Whyley"],["el","El"],["kadro","Kadro"],["figuranlar","Figüranlar"],["setler","Setler"],["renkler","Renkler ve yazı"],["kurallar","Kurallar"]].map(([id,l]) => (
+            {[["whyley","Whyley"],["el","El"],["kadro","Kadro"],["figuranlar","Figüranlar"],["setler","Setler"],["renkler","Renkler ve yazı"],["kurallar","Kurallar"],["senaryo","Senaryo hattı"]].map(([id,l]) => (
               <a key={id} href={`#${id}`} className="rounded-full border-2 border-[#1B1230] bg-[#FFF3DF] px-3 py-1">{l}</a>
             ))}
           </nav>
@@ -119,10 +119,12 @@ export default function WhyleyPage() {
                     <div><dt className="font-extrabold text-[#7C3AED]">Görünüş</dt><dd>{m.look}</dd></div>
                     <div><dt className="font-extrabold text-[#7C3AED]">Rolü</dt><dd>{m.role2}</dd></div>
                     <div><dt className="font-extrabold text-[#7C3AED]">İmza hareket</dt><dd>{m.move}</dd></div>
+                    <div><dt className="font-extrabold text-[#7C3AED]">Ses</dt><dd>{m.voice}</dd></div>
                     <div><dt className="font-extrabold text-[#7C3AED]">Mor detay</dt><dd>{m.violet}</dd></div>
                     {m.note && <div><dt className="font-extrabold text-[#7C3AED]">Not</dt><dd>{m.note}</dd></div>}
                   </dl>
                   <Ident label="Higgsfield iş kimliği (ön görünüm)" value={m.jobId} />
+                  {m.voiceId && <Ident label="ElevenLabs ses kimliği" value={m.voiceId} />}
                 </Card>
                 <Pic img={m.sheet} sizes="(min-width:1024px) 540px, 100vw" />
               </div>
@@ -218,8 +220,38 @@ export default function WhyleyPage() {
       {extraSections.map((s) => (
         <Section key={s.id} id={s.id} eyebrow={s.eyebrow} title={s.title} tone="sky">
           {s.intro && <p className="mb-6 max-w-3xl">{s.intro}</p>}
-          <div className="grid gap-4 md:grid-cols-2">
-            {s.items.map((it) => (<Card key={it.title}><h3 className="font-extrabold text-[#FF6B4A]">{it.title}</h3><p>{it.text}</p></Card>))}
+          <div className="space-y-10">
+            {s.blocks.map((b) => (
+              <div key={b.heading}>
+                <h3 style={{ fontFamily: F_DISPLAY }} className="mb-3 text-3xl">{b.heading}</h3>
+                {b.kind === "text" && <p className="max-w-3xl">{b.text}</p>}
+                {b.kind === "list" && <List items={b.items} />}
+                {b.kind === "ordered" && (
+                  <ol className="space-y-3">
+                    {b.items.map((t, i) => (
+                      <li key={t} className="flex gap-3"><span style={{ fontFamily: F_DISPLAY }} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#7C3AED] text-[#FFF3DF]">{i + 1}</span><span>{t}</span></li>
+                    ))}
+                  </ol>
+                )}
+                {b.kind === "table" && (
+                  <>
+                    <div className="overflow-x-auto rounded-[20px] border-[3px] border-[#1B1230] bg-white">
+                      <table className="w-full min-w-[560px] border-collapse text-left text-[15px]">
+                        <thead><tr className="bg-[#1B1230] text-[#FFF3DF]">{b.head.map((h) => <th key={h} className="px-3 py-2 font-extrabold">{h}</th>)}</tr></thead>
+                        <tbody>
+                          {b.rows.map((r) => (
+                            <tr key={r[0]} className="border-t-2 border-[#1B1230]/15 align-top">
+                              {r.map((c, i) => <td key={i} className={`px-3 py-2 ${i === 0 ? "font-extrabold" : ""}`}>{c}</td>)}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    {b.note && <p className="mt-3 max-w-3xl">{b.note}</p>}
+                  </>
+                )}
+              </div>
+            ))}
           </div>
         </Section>
       ))}
