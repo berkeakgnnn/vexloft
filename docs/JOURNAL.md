@@ -5,6 +5,20 @@
 
 ---
 
+## 2026-12-21 — Velora portfolyodan kaldırıldı
+
+**Yapıldı**
+
+- Fatih'in isteğiyle Velora Chocolate iki yerden de çıkarıldı: ana sayfa vitrini
+  (`components/home/projects.ts`) ve projeler sayfası (`app/web-projelerimiz/page.tsx`);
+  üç görseli silindi. Sebep: site 4 Ocak 2027'de yayından kalkıyor, vitrinde yalnızca
+  yayındaki gerçek iş durur.
+- Projeler sayfasındaki ikili satır artık adla değil sırayla kuruluyor
+  (`pairLeft` / `pairRight`): şu an Zamlandı + Denta7. Geniş ekranda bakıldı.
+- Ana sayfadaki "N ürün" sayısı listeden hesaplanıyor: 12 → 11.
+
+---
+
 ## 2026-10-19 — AniMyst ve Queens Palace Umami'ye bağlandı
 
 **Yapıldı**

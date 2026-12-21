@@ -50,17 +50,6 @@ const projects: WebProject[] = [
     },
   },
   {
-    id: "velora",
-    name: "Velora Chocolate",
-    description:
-      "3D kutu konfigüratörü ile müşteri kendi çikolata kutusunu kuruyor; otellere özel sipariş akışı aynı panelden yönetiliyor.",
-    badge: "E-Ticaret",
-    status: "live",
-    tags: ["Next.js", "Three.js", ".NET Core", "Admin Panel"],
-    href: "https://velorachocos.com",
-    visual: { kind: "photo", image: "/projects/velora.jpg" },
-  },
-  {
     id: "denta7",
     name: "Denta7",
     description:
@@ -243,7 +232,7 @@ const projects: WebProject[] = [
 ];
 
 export default function WebProjelerimizPage(): React.ReactElement {
-  const [featured, zamlandi, velora, ...rest] = projects;
+  const [featured, pairLeft, pairRight, ...rest] = projects;
 
   return (
     <div className="noise-bg">
@@ -287,8 +276,8 @@ export default function WebProjelerimizPage(): React.ReactElement {
             <WebProjectCard project={featured} index={0} layout="split" />
 
             <div className="grid lg:grid-cols-2 gap-5 md:gap-10">
-              <WebProjectCard project={zamlandi} index={1} />
-              <WebProjectCard project={velora} index={2} />
+              <WebProjectCard project={pairLeft} index={1} />
+              <WebProjectCard project={pairRight} index={2} />
             </div>
 
             {rest.map((project, i) => (

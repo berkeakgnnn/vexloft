@@ -145,19 +145,6 @@ export const showcaseProjects: ShowcaseProject[] = [
     glow: "rgba(56, 189, 248, 0.38)",
   },
   {
-    id: "velora",
-    name: "Velora Chocolate",
-    category: "E-ticaret",
-    description:
-      "Premium çikolata markası için 3D önizlemeli kutu tasarlama, kurumsal hediye ve çok dilli katalog.",
-    url: "https://velorachocos.com",
-    domain: "velorachocos.com",
-    desktop: "/showcase/velora-desktop.jpg",
-    mobile: "/showcase/velora-mobile.jpg",
-    accent: "#d6a86a",
-    glow: "rgba(180, 83, 9, 0.38)",
-  },
-  {
     id: "alkor",
     name: "Alkor Cephe Sistemleri",
     category: "Kurumsal web + CMS",
