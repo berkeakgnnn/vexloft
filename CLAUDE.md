@@ -24,9 +24,9 @@ Vexloft, Antalya merkezli bir yazılım ve dijital çözümler şirketidir. Mobi
 - Panel (vexloftpanel) DM Sans kullanıyor — site farklı, katmanlı marka
 
 ### Logo
-- V ikonu: siyah çizgi + indigo aksan (#6366f1)
-- "Vexloft" text: Plus Jakarta Sans bold
-- Varyantlar: logo.svg (tam), logo-icon.svg (sadece V), favicon.svg (koyu bg)
+- V ikonu: kolları arasında ışıklı bir kat ("loft") olan V. Koyu zeminde #fffaf0, açık zeminde #1b1260, kat #ff9a1f, ikon zemini #2a1a9a. YouTube, Instagram ve TikTok profil resmiyle aynı; kaynağı vexloft-studio deposunda `marka/logo/`
+- İsim: V ikonu ilk harfin yerine geçer, yanında "exloft" Plus Jakarta Sans extrabold (`components/logo.tsx`)
+- Varyantlar: logo-icon.svg (sadece V), favicon.svg (indigo zeminli), logo-512.png (yapısal veride)
 
 ### Ton & Ses
 - Modern premium — rafine ama enerjik

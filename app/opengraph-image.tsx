@@ -22,24 +22,14 @@ export default function OpengraphImage(): ImageResponse {
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-        <svg width="76" height="65" viewBox="-1 -1 67 57" fill="none">
+        <svg width="86" height="76" viewBox="-108 -95 216 190">
           <path
-            d="M0.8 1.25 H13.3 L32.2 30.8 V45.8 L29 49.6 Z"
-            fill="#ffffff"
-            stroke="#ffffff"
-            strokeWidth="2"
-            strokeLinejoin="round"
+            fill="#fffaf0"
+            d="M-103.20 -84.98Q-108.00 -95.00 -96.89 -95.00L-72.41 -95.00Q-68.00 -95.00 -66.10 -91.02L-23.90 -2.98Q-22.00 1.00 -17.59 1.00L17.59 1.00Q22.00 1.00 23.90 -2.98L66.10 -91.02Q68.00 -95.00 72.41 -95.00L96.89 -95.00Q108.00 -95.00 103.20 -84.98L18.90 91.02Q17.00 95.00 12.59 95.00L-12.59 95.00Q-17.00 95.00 -18.90 91.02Z"
           />
           <path
-            d="M48.3 1.25 H63.75 L35.4 49.6 L32.2 45.8 V30.8 Z"
-            fill="#7c3aed"
-            stroke="#7c3aed"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M29 49.6 L32.2 45.8 L35.4 49.6 L32.2 53.75 Z"
-            fill="#06b6d4"
+            fill="#ff9a1f"
+            d="M-22.48 5.00Q-22.80 5.00 -22.93 4.70L-33.48 -18.80Q-33.80 -19.50 -33.03 -19.50L33.03 -19.50Q33.80 -19.50 33.48 -18.80L22.93 4.70Q22.80 5.00 22.48 5.00Z"
           />
         </svg>
         <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: -1 }}>

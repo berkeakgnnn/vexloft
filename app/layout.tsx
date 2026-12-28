@@ -13,6 +13,7 @@ import {
   SITE_NAME,
   SITE_TAGLINE,
   SITE_URL,
+  SOCIAL_LINKS,
 } from "@/lib/site";
 
 const defaultTitle = `${SITE_NAME} | ${SITE_TAGLINE}`;
@@ -86,6 +87,7 @@ const jsonLd = {
       url: SITE_URL,
       logo: `${SITE_URL}/logo-512.png`,
       email: SITE_EMAIL,
+      sameAs: SOCIAL_LINKS.map((link) => link.url),
       description: SITE_DESCRIPTION,
       address: {
         "@type": "PostalAddress",

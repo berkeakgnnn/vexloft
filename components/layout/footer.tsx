@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
+import { SocialLinks } from "@/components/social-links";
 
 const pageLinks = [
   { href: "/hizmetler", label: "Hizmetler" },
@@ -29,6 +30,7 @@ export function Footer(): React.ReactElement {
               Antalya merkezli yazılım stüdyosu. Mobil uygulama, web platformu
               ve dijital altyapı çözümleri.
             </p>
+            <SocialLinks className="mt-4" />
           </div>
 
           {/* Pages */}

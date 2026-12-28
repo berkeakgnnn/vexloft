@@ -1,14 +1,1 @@
-<svg width="48" height="48" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="vg" x1="128" y1="80" x2="384" y2="400" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6366f1"/>
-      <stop offset="50%" stop-color="#7c3aed"/>
-      <stop offset="100%" stop-color="#a855f7"/>
-    </linearGradient>
-  </defs>
-  <path d="M128 100 L200 100 L256 340 L220 340 Z" fill="url(#vg)"/>
-  <path d="M384 100 L312 100 L256 340 L292 340 Z" fill="url(#vg)"/>
-  <path d="M128 100 L88 140 L190 260 L200 100 Z" fill="url(#vg)" opacity="0.7"/>
-  <path d="M384 100 L424 140 L322 260 L312 100 Z" fill="url(#vg)" opacity="0.7"/>
-  <path d="M230 180 L256 240 L282 180 L256 140 Z" fill="#0a0f1e" opacity="0.4"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-108 -95 216 190"><path fill="#1b1260" d="M-103.20 -84.98Q-108.00 -95.00 -96.89 -95.00L-72.41 -95.00Q-68.00 -95.00 -66.10 -91.02L-23.90 -2.98Q-22.00 1.00 -17.59 1.00L17.59 1.00Q22.00 1.00 23.90 -2.98L66.10 -91.02Q68.00 -95.00 72.41 -95.00L96.89 -95.00Q108.00 -95.00 103.20 -84.98L18.90 91.02Q17.00 95.00 12.59 95.00L-12.59 95.00Q-17.00 95.00 -18.90 91.02Z"/><path fill="#ff9a1f" d="M-22.48 5.00Q-22.80 5.00 -22.93 4.70L-33.48 -18.80Q-33.80 -19.50 -33.03 -19.50L33.03 -19.50Q33.80 -19.50 33.48 -18.80L22.93 4.70Q22.80 5.00 22.48 5.00Z"/></svg>

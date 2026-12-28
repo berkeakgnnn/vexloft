@@ -4,82 +4,53 @@ interface LogoProps {
 }
 
 interface LogoMarkProps {
-  // "light" = on dark backgrounds (white left stroke), "dark" = on light backgrounds
+  // "light" = on dark backgrounds, "dark" = on light backgrounds
   variant?: "light" | "dark";
-  size?: number;
-  tip?: boolean;
+  className?: string;
 }
 
-// Vector redraw of the brand mark (public/brand/vexloft-mark.png): solid left
-// stroke, indigo→violet right stroke, cyan diamond at the point.
+const inkColor = { light: "#fffaf0", dark: "#1b1260" } as const;
+
+// Brand mark: a V whose arms hold a lit, raised floor (the "loft"). Same
+// outlines as the YouTube, Instagram and TikTok profile picture; the source is
+// marka/logo/sekil.json in the vexloft-studio repo.
 export function LogoMark({
   variant = "dark",
-  size = 32,
-  tip = true,
+  className,
 }: LogoMarkProps): React.ReactElement {
-  // Same gradient for every instance, so a shared id is safe (and works in
-  // server components, unlike useId).
-  const gradientId = "vexloft-mark-gradient";
-  const left = variant === "light" ? "#ffffff" : "#111a2e";
-
   return (
     <svg
-      width={size}
-      height={size * (57 / 67)}
-      viewBox="-1 -1 67 57"
-      fill="none"
+      viewBox="-108 -95 216 190"
+      className={className}
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient
-          id={gradientId}
-          x1="56"
-          y1="1"
-          x2="36"
-          y2="49"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#3b2fd9" />
-          <stop offset="100%" stopColor="#8b3cf7" />
-        </linearGradient>
-      </defs>
       <path
-        d="M0.8 1.25 H13.3 L32.2 30.8 V45.8 L29 49.6 Z"
-        fill={left}
-        stroke={left}
-        strokeWidth="2"
-        strokeLinejoin="round"
+        fill={inkColor[variant]}
+        d="M-103.20 -84.98Q-108.00 -95.00 -96.89 -95.00L-72.41 -95.00Q-68.00 -95.00 -66.10 -91.02L-23.90 -2.98Q-22.00 1.00 -17.59 1.00L17.59 1.00Q22.00 1.00 23.90 -2.98L66.10 -91.02Q68.00 -95.00 72.41 -95.00L96.89 -95.00Q108.00 -95.00 103.20 -84.98L18.90 91.02Q17.00 95.00 12.59 95.00L-12.59 95.00Q-17.00 95.00 -18.90 91.02Z"
       />
       <path
-        d="M48.3 1.25 H63.75 L35.4 49.6 L32.2 45.8 V30.8 Z"
-        fill={`url(#${gradientId})`}
-        stroke={`url(#${gradientId})`}
-        strokeWidth="2"
-        strokeLinejoin="round"
+        fill="#ff9a1f"
+        d="M-22.48 5.00Q-22.80 5.00 -22.93 4.70L-33.48 -18.80Q-33.80 -19.50 -33.03 -19.50L33.03 -19.50Q33.80 -19.50 33.48 -18.80L22.93 4.70Q22.80 5.00 22.48 5.00Z"
       />
-      {tip && (
-        <path d="M29 49.6 L32.2 45.8 L35.4 49.6 L32.2 53.75 Z" fill="#06b6d4" />
-      )}
     </svg>
   );
 }
 
+// The mark is the first letter of the name, so only "exloft" is drawn as text.
+// Screen readers and crawlers get the full word.
 export function Logo({ variant = "dark", className = "" }: LogoProps) {
-  const textColor = variant === "light" ? "#ffffff" : "#0f172a";
-
   return (
-    <div className={`flex items-center gap-2.5 ${className}`}>
-      <LogoMark variant={variant} size={34} />
-      <span
-        className="font-extrabold text-[1.4rem] tracking-[-0.03em]"
-        style={{
-          color: textColor,
-          fontFamily: "var(--font-plus-jakarta), system-ui, sans-serif",
-        }}
-      >
-        Vexloft
-      </span>
-    </div>
+    <span
+      className={`inline-flex items-baseline font-extrabold leading-none text-[1.95rem] tracking-[-0.035em] ${className}`}
+      style={{
+        color: inkColor[variant],
+        fontFamily: "var(--font-plus-jakarta), system-ui, sans-serif",
+      }}
+    >
+      <span className="sr-only">Vexloft</span>
+      <LogoMark variant={variant} className="h-[0.735em] w-auto -mr-[0.035em]" />
+      <span aria-hidden="true">exloft</span>
+    </span>
   );
 }
