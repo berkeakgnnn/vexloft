@@ -37,9 +37,9 @@ const projects: WebProject[] = [
     description:
       "Aboneliklerine zam geldiğinde ilk haber veren uygulama. Fiyat değişimini biz takip ediyoruz; kullanıcı bildirimi alıyor ve zammın kendi aylık toplamına etkisini görüyor.",
     badge: "iOS Uygulama",
-    status: "building",
+    status: "live",
     tags: ["React Native", "Expo", "Push Bildirim", "Otonom Zam Takibi"],
-    ctaNote: "TestFlight yakında",
+    href: "https://apps.apple.com/app/id6790537389",
     visual: {
       kind: "phones",
       images: [
@@ -119,7 +119,7 @@ const projects: WebProject[] = [
     id: "loc",
     name: "Loc",
     description:
-      "Konum tabanlı sosyal harita. Gittiğin mekânı seçip uygulama içi kamerayla anlık bir kare bırakıyorsun; kare o mekânın üstünde 24 saat kalıyor, sonra haritadan kalkıyor. Kareni görenler istek atıyor, sohbet ancak iki taraf da kabul edince açılıyor. Canlı konum takibi yok: paylaşılan şey bulunduğun nokta değil, gittiğin mekân. Antalya'da kapalı betada (iOS'ta TestFlight, Android'de Google Play iç test); mağazalarda henüz yok.",
+      "Konum tabanlı sosyal harita. Gittiğin mekânı seçip uygulama içi kamerayla anlık bir kare bırakıyorsun; kare o mekânın üstünde 24 saat kalıyor, sonra haritadan kalkıyor. Kareni görenler istek atıyor, sohbet ancak iki taraf da kabul edince açılıyor. Canlı konum takibi yok: paylaşılan şey bulunduğun nokta değil, gittiğin mekân. Harita 81 ili kapsıyor. Kapalı betada (iOS'ta TestFlight, Android'de Google Play iç test); App Store başvurusu hazırlanıyor.",
     badge: "iOS + Android Uygulama",
     status: "building",
     tags: ["React Native", "Expo", "Fastify", "PostGIS", "MapLibre", "TR / EN"],
@@ -134,11 +134,11 @@ const projects: WebProject[] = [
     id: "blobs",
     name: "Blobs vs Humans",
     description:
-      "Piksel sanatlı şerit savunma oyunu. Uçan dairen bir tarlaya düştü ve komşular dirgenle geliyor. Beş şeritte blob'larını diz; her blob karşılaştığı insanı inceliyor ve üstüne ikinci bir kopya bırakınca onun gücünü kazanıyor. Beş dünyada 24 blob, ek paketler isteğe bağlı. iPhone için App Store'a hazırlanıyor.",
+      "Piksel sanatlı şerit savunma oyunu. Uçan dairen bir tarlaya düştü ve komşular dirgenle geliyor. Beş şeritte blob'larını diz; her blob karşılaştığı insanı inceliyor ve üstüne ikinci bir kopya bırakınca onun gücünü kazanıyor. Beş dünyada 24 blob, ek paketler isteğe bağlı. App Store'da yayında.",
     badge: "iOS Oyun",
-    status: "building",
+    status: "live",
     tags: ["React Native", "Expo", "Skia", "Piksel Sanat"],
-    href: "https://blobsvshumans.vexloft.com",
+    href: "https://apps.apple.com/app/id6833511737",
     visual: {
       kind: "browser",
       image: "/projects/blobs-site.jpg",
@@ -149,11 +149,11 @@ const projects: WebProject[] = [
     id: "hollowcall",
     name: "Hollowcall",
     description:
-      "Kulaklık için tasarlanmış, baştan sona seslendirilmiş korku hikâyesi. Harlow State Forest'ta kaybolan bir belgesel ekibini arıyorsun; ormandaki şey duyduğu her sesi öğrenip sana o sesle sesleniyor. Hangisine cevap vereceğin, kime güveneceğin senin seçimin: 55 farklı son. Altyazı ve menüler dokuz dilde. iPhone için yakında.",
+      "Kulaklık için tasarlanmış, baştan sona seslendirilmiş korku hikâyesi. Harlow State Forest'ta kaybolan bir belgesel ekibini arıyorsun; ormandaki şey duyduğu her sesi öğrenip sana o sesle sesleniyor. Hangisine cevap vereceğin, kime güveneceğin senin seçimin: 55 farklı son. Altyazı ve menüler dokuz dilde. App Store'da yayında.",
     badge: "iOS Oyun",
-    status: "building",
+    status: "live",
     tags: ["React Native", "Expo", "Seslendirme", "55 Son", "9 Dil"],
-    href: "https://hollowcall.vexloft.com",
+    href: "https://apps.apple.com/app/id6826704291",
     visual: {
       kind: "browser",
       image: "/projects/hollowcall-site.jpg",
@@ -164,11 +164,11 @@ const projects: WebProject[] = [
     id: "sizzle",
     name: "Sizzle Street",
     description:
-      "Sıcacık bir sokak lezzetleri düellosu. Gece pazarından ocak ve malzeme al, tezgâhına diz; 20 saniyelik akşam kalabalığı kendiliğinden oynanıyor ve müşteri en lezzetli tezgâha yürüyor. Gerçek oyuncuların tezgâhlarına karşı asenkron düello, herkese aynı Bugünün Pazarı ve altı hayvan şef. iOS'ta App Store incelemesinde, Android sürümü Google Play'e hazırlanıyor.",
+      "Sıcacık bir sokak lezzetleri düellosu. Gece pazarından ocak ve malzeme al, tezgâhına diz; 20 saniyelik akşam kalabalığı kendiliğinden oynanıyor ve müşteri en lezzetli tezgâha yürüyor. Gerçek oyuncuların tezgâhlarına karşı asenkron düello, herkese aynı Bugünün Pazarı ve altı hayvan şef. App Store'da yayında, Android sürümü Google Play'e hazırlanıyor.",
     badge: "iOS + Android Oyun",
-    status: "building",
+    status: "live",
     tags: ["React Native", "Expo", "Fastify", "PostgreSQL", "TR / EN"],
-    href: "https://sizzle.vexloft.com",
+    href: "https://apps.apple.com/app/id6820246758",
     visual: {
       kind: "phones",
       images: [

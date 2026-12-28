@@ -71,7 +71,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     name: "Loc",
     category: "iOS + Android uygulama + site",
     description:
-      "Antalya'dan başlayan sosyal harita. Gittiğin mekânda bir kare bırakırsın, kare haritada o mekânın üstünde 24 saat kalır. Canlı konum paylaşılmaz. iOS ve Android'de kapalı beta.",
+      "81 ili kapsayan sosyal harita. Gittiğin mekânda bir kare bırakırsın, kare haritada o mekânın üstünde 24 saat kalır. Sohbet iki taraf da kabul edince açılır, canlı konum paylaşılmaz. iOS ve Android'de kapalı beta.",
     url: "https://loc.vexloft.com",
     domain: "loc.vexloft.com",
     desktop: "/showcase/loc-desktop.jpg",
@@ -84,7 +84,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     name: "Blobs vs Humans",
     category: "iOS oyun + site",
     description:
-      "Piksel sanatlı şerit savunma oyunu. Uçan dairen bir tarlaya düştü, komşular dirgenle geliyor. 24 blob dizip insanların numaralarını öğren, herkesi eve götür. Yakında iPhone'da.",
+      "Piksel sanatlı şerit savunma oyunu. Uçan dairen bir tarlaya düştü, komşular dirgenle geliyor. 24 blob dizip insanların numaralarını öğren, herkesi eve götür. App Store'da yayında.",
     url: "https://blobsvshumans.vexloft.com",
     domain: "blobsvshumans.vexloft.com",
     desktop: "/showcase/blobs-desktop.jpg",
@@ -97,7 +97,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     name: "Hollowcall",
     category: "iOS oyun + site",
     description:
-      "Kulaklık için tasarlanmış, seslendirmeli korku hikâyesi. Ormandaki şey duyduğu sesleri taklit edip sana adınla sesleniyor; kime cevap vereceğine sen karar veriyorsun. 55 son. Yakında iPhone'da.",
+      "Kulaklık için tasarlanmış, seslendirmeli korku hikâyesi. Ormandaki şey duyduğu sesleri taklit edip sana adınla sesleniyor; kime cevap vereceğine sen karar veriyorsun. 55 son. App Store'da yayında.",
     url: "https://hollowcall.vexloft.com",
     domain: "hollowcall.vexloft.com",
     desktop: "/showcase/hollowcall-desktop.jpg",
@@ -110,7 +110,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     name: "ASTRA",
     category: "iOS + Android oyun + site",
     description:
-      "Yıldız atlası gibi çizilmiş 2–5 dakikalık sinerji roguelike. 5×5 gökyüzü, takımyıldızlar, günlük ortak gökyüzü. iOS ve Android'de.",
+      "Yıldız atlası gibi çizilmiş 2–5 dakikalık sinerji roguelike. 5×5 gökyüzü, takımyıldızlar, günlük ortak gökyüzü. iOS ve Android için hazırlanıyor.",
     url: "https://astra.vexloft.com",
     domain: "astra.vexloft.com",
     desktop: "/showcase/astra-desktop.jpg",
@@ -123,7 +123,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     name: "Sizzle Street",
     category: "iOS + Android oyun + site",
     description:
-      "Sokak lezzetleri düellosu. Tezgâhını diz, 20 saniyelik akşam kalabalığı kendiliğinden oynasın; müşteri en lezzetli tezgâha yürür. iOS ve Android'de.",
+      "Sokak lezzetleri düellosu. Tezgâhını diz, 20 saniyelik akşam kalabalığı kendiliğinden oynasın; müşteri en lezzetli tezgâha yürür. App Store'da yayında, Android sürümü hazırlanıyor.",
     url: "https://sizzle.vexloft.com",
     domain: "sizzle.vexloft.com",
     desktop: "/showcase/sizzle-desktop.jpg",
