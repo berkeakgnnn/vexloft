@@ -20,29 +20,28 @@ export function CookieConsent(): React.ReactElement | null {
           role="dialog"
           aria-live="polite"
           aria-label="Çerez tercihi"
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={reduceMotion ? undefined : { opacity: 0, y: 24 }}
           transition={{ duration: 0.3 }}
-          className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-[70] rounded-2xl border border-white/10 bg-[#0b1220]/95 p-5 text-white shadow-[0_20px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-md"
+          className="fixed left-4 right-4 top-20 z-[70] rounded-[4px] bg-cream p-5 text-ink shadow-[0_18px_40px_rgb(4_8_30/0.35)] md:bottom-24 md:left-auto md:right-5 md:top-auto md:max-w-[25rem]"
         >
-          <p className="text-sm leading-relaxed text-gray-300">
-            Siteyi geliştirmek için ziyaret istatistiklerini Google Analytics
-            ile ölçmek istiyoruz. Bunun için çerez kullanmamıza izin veriyor
-            musunuz?
+          <p className="text-[1rem] leading-normal">
+            Ziyaretleri Google Analytics ile ölçmek istiyoruz. Bunun için çerez
+            kullanmamıza izin veriyor musunuz?
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => saveConsent("granted")}
-              className="min-h-[44px] rounded-full bg-white px-5 text-sm font-semibold text-[#0a0f1e] transition-colors hover:bg-indigo-100"
+              className="min-h-11 rounded-[4px] bg-ink px-5 font-semibold text-cream hover:bg-night"
             >
               Kabul et
             </button>
             <button
               type="button"
               onClick={() => saveConsent("denied")}
-              className="min-h-[44px] rounded-full border border-white/20 px-5 text-sm font-semibold text-white/80 transition-colors hover:border-white/50 hover:text-white"
+              className="min-h-11 rounded-[4px] border border-ink/50 px-5 font-semibold hover:border-ink"
             >
               Reddet
             </button>

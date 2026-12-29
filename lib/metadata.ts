@@ -3,10 +3,10 @@ import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
 // Subpages that set `openGraph` lose the root opengraph-image, so point at it explicitly.
 const ogImage = {
-  url: "/opengraph-image",
+  url: "/opengraph-image.jpg",
   width: 1200,
   height: 630,
-  alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
+  alt: `${SITE_NAME}, ${SITE_TAGLINE}`,
 };
 
 // Page-level metadata with a canonical URL. Next merges `openGraph` shallowly,

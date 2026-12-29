@@ -4,11 +4,13 @@ import { SITE_EMAIL } from "@/lib/site";
 // panel backend over plain http, which browsers block on an https page.
 
 const SERVICE_LABELS: Record<string, string> = {
-  web: "Web Platformu",
-  mobil: "Mobil Uygulama",
-  crm: "CRM",
-  eticaret: "E-Ticaret",
-  diger: "Diğer",
+  web: "Web sitesi",
+  mobil: "Uygulama",
+  oyun: "Mobil oyun",
+  film: "Kısa film",
+  crm: "Yönetim paneli",
+  eticaret: "E-ticaret",
+  diger: "Başka bir şey",
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -61,7 +63,7 @@ export async function POST(request: Request): Promise<Response> {
   const payload = parsePayload(raw);
   if (!payload) {
     return json(
-      { error: "Lütfen ad, geçerli bir e-posta, proje türü ve mesaj girin." },
+      { error: "Lütfen notunuzu, konuyu, adınızı ve geçerli bir e-posta adresi yazın." },
       400,
     );
   }
@@ -73,7 +75,7 @@ export async function POST(request: Request): Promise<Response> {
   if (!apiKey) {
     return json(
       {
-        error: `Form şu an mesaj gönderemiyor. Lütfen ${SITE_EMAIL} adresine yazın.`,
+        error: `Form şu an çalışmıyor. Lütfen ${SITE_EMAIL} adresine yazın.`,
       },
       503,
     );
@@ -116,7 +118,7 @@ export async function POST(request: Request): Promise<Response> {
       await res.text().catch(() => ""),
     );
     return json(
-      { error: `Mesaj gönderilemedi. Lütfen ${SITE_EMAIL} adresine yazın.` },
+      { error: `Notunuz gönderilemedi. Lütfen ${SITE_EMAIL} adresine yazın.` },
       502,
     );
   }

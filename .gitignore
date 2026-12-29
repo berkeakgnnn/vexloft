@@ -4,3 +4,9 @@ node_modules/
 .next-old-*/
 .vercel
 .env*
+
+# big source renders of the site pictures
+scripts/cephe/cikti/
+
+# python
+__pycache__/

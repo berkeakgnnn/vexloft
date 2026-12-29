@@ -5,219 +5,395 @@ html {
 }
 
 /* Font families come from @fontsource-variable (imported in app/layout.tsx).
-   The variable names stay the same so existing var(--font-*) usages keep working. */
+   The two older variable names stay for the pages that still use them. */
 :root {
-  --font-plus-jakarta: "Plus Jakarta Sans Variable", system-ui, sans-serif;
-  --font-inter: "Inter Variable", system-ui, sans-serif;
+  --face-heading: "Afacad Flux Variable", "Afacad Flux", system-ui, sans-serif;
+  --face-text: "Sofia Sans Variable", "Sofia Sans", system-ui, sans-serif;
+  --font-plus-jakarta: var(--face-heading);
+  --font-inter: var(--face-text);
 }
 
-@theme inline {
-  --color-background: #060a14;
-  --color-foreground: #ffffff;
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-plus-jakarta);
+/* land: landscape windows get the landscape picture, taller ones the portrait.
+   room: wide enough for the camera flight that ends inside the studio. The same
+   two queries stand in components/night/stage.tsx.
+   snug: a landscape tablet, little room beside the picture. short: a phone held sideways. */
+@custom-variant land (@media (min-aspect-ratio: 11/10));
+@custom-variant upright (@media not all and (min-aspect-ratio: 11/10));
+@custom-variant room (@media (min-aspect-ratio: 29/20) and (min-width: 1024px) and (prefers-reduced-motion: no-preference));
+@custom-variant snug (@media (min-aspect-ratio: 11/10) and (max-aspect-ratio: 3/2));
+@custom-variant short (@media (min-aspect-ratio: 11/10) and (max-height: 540px));
 
-  --color-brand-indigo: #4338ca;
-  --color-brand-violet: #7c3aed;
-  --color-brand-cyan: #06b6d4;
-  --color-brand-dark: #0a0f1e;
-  --color-brand-darker: #060a14;
-  --color-brand-text: #ffffff;
-  --color-brand-muted: #9ca3af;
+@theme inline {
+  --font-sans: var(--face-text);
+  --font-display: var(--face-heading);
+  --font-heading: var(--face-heading);
+  --font-text: var(--face-text);
+
+  --color-night: #0b1838; /* the sea after sunset */
+  --color-deep: #070f26; /* under it */
+  --color-dusk: #24365f;
+  --color-cream: #fffaf0; /* text on dark, note paper */
+  --color-ink: #14203f; /* text on light */
+  --color-concrete: #cecac5;
+  --color-walnut: #1c120c; /* the wall of the studio */
+  --color-lamp: #ff9a1f; /* only what is lit */
 }
 
 body {
-  background: #060a14;
-  color: #ffffff;
-  font-family: var(--font-inter), system-ui, sans-serif;
+  background: #0b1838;
+  color: #fffaf0;
+  font-family: var(--face-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Noise texture overlay */
-.noise-bg::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 1;
+:focus-visible {
+  outline: 2px solid var(--color-lamp);
+  outline-offset: 4px;
 }
 
-/* Lift content above the noise layer — but leave fixed elements (navbar,
-   mobile menu, scroll-to-top) alone, or this unlayered rule overrides
-   Tailwind's `fixed` and the navbar scrolls away with the page. */
-.noise-bg > *:not(.fixed) {
+/* How far the page scrolls while the camera flies into the studio (in screens). */
+.loft-flight {
+  --flight: 1.5;
+  --stage: max(100svh, 560px); /* height of the pinned picture */
+}
+@media (min-aspect-ratio: 11/10) {
+  .loft-flight {
+    --flight: 0;
+    --stage: max(100svh, 360px);
+  }
+}
+@media (min-aspect-ratio: 29/20) and (min-width: 1024px) {
+  .loft-flight {
+    --flight: 2.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loft-flight {
+    --flight: 0;
+  }
+}
+.loft-flight-way {
+  height: calc(var(--flight) * var(--stage));
+}
+
+/* A scene of the night: its panel stays put while --steps go by behind it. */
+.scene {
   position: relative;
+  height: calc(var(--stage) + var(--steps) * 52svh);
+}
+.scene-panel {
+  position: sticky;
+  top: 0;
+  height: var(--stage);
+  overflow: hidden;
+}
+/* An upright tablet: the building reaches the top, a title there would cover it. */
+@media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 11/10) {
+  .scene-title {
+    clip-path: inset(50%);
+  }
+}
+/* All steps share one cell; only the current one is there. */
+.step {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.18s,
+    visibility 0s 0.18s;
+}
+.step[data-on] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.45s 0.14s;
+}
+/* The names of the others in this hour, in one row above the menu */
+.scene-name {
+  min-height: 2.75rem;
+  white-space: nowrap;
+  font-size: clamp(0.95rem, 1.05vw, 1.3rem);
+  color: rgb(255 250 240 / 0.74);
+  text-underline-offset: 7px;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s;
+}
+.scene-name:hover,
+.scene-name[aria-current] {
+  color: var(--color-cream);
+}
+.scene-name[aria-current] {
+  text-decoration-line: underline;
+}
+
+/* The lamp of one room goes out, the next one comes on. */
+.room-light {
+  opacity: 0;
+  transition: opacity 0.28s;
+}
+.room-light[data-on] {
+  opacity: 1;
+  z-index: 1;
+  transition: opacity 0.08s;
+  animation: room-light 0.75s cubic-bezier(0.3, 0, 0.3, 1);
+}
+.room-light ~ div,
+picture ~ div {
   z-index: 2;
 }
-
-/* Gradient text utility */
-.gradient-text {
-  background: linear-gradient(135deg, #818cf8, #6366f1, #06b6d4);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+@keyframes room-light {
+  from {
+    filter: brightness(0.08) saturate(0.6);
+  }
 }
 
-/* Gradient line separator */
-.gradient-line {
-  height: 1px;
+@layer components {
+  /* One cast of concrete. Every row of a bright section (inner pages) is its own panel, so
+     the lines between the rows are the joints of the wall. */
+  .panel {
+    --at: 0% 0%;
+    position: relative;
+    padding-inline: 1.5rem;
+    background: var(--color-concrete) url(/giris/beton.webp) var(--at) / 1500px auto;
+    color: var(--color-ink);
+  }
+  .panel + .panel {
+    border-top: 1px solid rgb(58 50 42 / 0.62);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  }
+  .panel:nth-child(5n + 2) {
+    --at: 62% 34%;
+  }
+  .panel:nth-child(5n + 3) {
+    --at: 18% 71%;
+  }
+  .panel:nth-child(5n + 4) {
+    --at: 88% 12%;
+  }
+  .panel:nth-child(5n) {
+    --at: 40% 92%;
+  }
+  @media (min-width: 640px) {
+    .panel {
+      padding-inline: 2.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .panel {
+      padding-inline: 4rem;
+      background-size: max(1500px, 100vw) auto;
+    }
+    /* the hole a formwork tie leaves behind */
+    .panel-row::after {
+      content: "";
+      position: absolute;
+      right: 4rem;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4b443d;
+      box-shadow:
+        inset 1px 2px 2px rgb(0 0 0 / 0.55),
+        0 1px 0 rgb(255 255 255 / 0.55);
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    padding-inline: 1.75rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    transition: background-color 0.2s;
+  }
+  .btn:hover {
+    background: #ffffff;
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+  .btn-ink:hover {
+    background: #0b1838;
+  }
+  .line-link {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    font-size: 1.125rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 7px;
+  }
+  .line-link:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* The menu of the home page: the night as a line, see components/night/horizon.tsx */
+.horizon {
+  --at: 0%;
+  --sun: 0;
+  --dark: 8px;
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 50;
+  padding-bottom: env(safe-area-inset-bottom);
+  color: var(--color-cream);
+  /* dark enough for the names even while the cream letter passes behind it */
+  --sky: color-mix(in srgb, #0f2f66 calc(var(--sun) * 100%), var(--color-deep));
+  --ground: color-mix(in srgb, #100906 calc(var(--inside, 0) * 100%), var(--sky));
   background: linear-gradient(
-    90deg,
-    transparent,
-    #4338ca,
-    #7c3aed,
-    #06b6d4,
+    to top,
+    var(--ground) 78%,
+    color-mix(in srgb, var(--ground) 70%, transparent) 90%,
     transparent
   );
-  opacity: 0.4;
+  padding-top: 1.25rem;
 }
-
-/* Blob float animations */
-@keyframes float-slow {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(30px, -20px) scale(1.05);
-  }
-  66% {
-    transform: translate(-20px, 15px) scale(0.98);
-  }
+.horizon-line {
+  position: absolute;
+  inset: 1.75rem 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-cream) var(--at), rgb(255 250 240 / 0.42) var(--at));
 }
-
-@keyframes float-medium {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(-25px, 20px) scale(1.03);
-  }
-  66% {
-    transform: translate(20px, -25px) scale(0.97);
-  }
+.horizon-light {
+  position: absolute;
+  left: clamp(12px, var(--at), calc(100% - 12px));
+  top: 1.75rem;
+  display: grid;
+  justify-items: center;
+  translate: -50% -50%;
+  pointer-events: none;
 }
-
-.blob-float-slow {
-  animation: float-slow 20s ease-in-out infinite;
-}
-
-.blob-float-medium {
-  animation: float-medium 16s ease-in-out infinite;
-}
-
-/* Counter number style */
-.counter-number {
-  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
-  font-weight: 800;
+.horizon-light time {
+  position: absolute;
+  bottom: 100%;
+  font-size: 0.875rem;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-
-/* Primary gradient pill button */
-.btn-gradient {
-  background: linear-gradient(135deg, #4338ca, #7c3aed);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.3s ease;
-  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.25);
+.horizon-light svg {
+  display: block;
+  overflow: visible;
+}
+.horizon-shadow {
+  translate: var(--dark) -2px;
+}
+.horizon-moon {
+  opacity: calc(1 - var(--sun));
+}
+.horizon-sun {
+  opacity: var(--sun);
+  filter: drop-shadow(0 0 7px rgb(255 170 60 / 0.9));
+}
+.horizon a {
+  position: absolute;
+  top: 1.75rem;
+  display: flex;
+  min-height: 2.75rem;
+  align-items: flex-end;
+  padding: 0 0.35rem 0.45rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  translate: -50% 0;
+  color: rgb(255 250 240 / 0.82);
+}
+.horizon a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 7px;
+  background: currentColor;
+}
+.horizon a[data-edge="start"] {
+  translate: -0.35rem 0;
+}
+.horizon a[data-edge="start"]::before {
+  left: 0.35rem;
+}
+.horizon a[data-edge="end"] {
+  translate: calc(-100% + 0.35rem) 0;
+}
+.horizon a[data-edge="end"]::before {
+  left: auto;
+  right: 0.35rem;
+}
+.horizon a:hover,
+.horizon a[aria-current] {
+  color: var(--color-cream);
+}
+.horizon a[aria-current] {
+  font-weight: 700;
+}
+@media (min-width: 640px) {
+  .horizon a {
+    font-size: 1.0625rem;
+  }
 }
 
-.btn-gradient:hover {
-  box-shadow: 0 12px 40px rgba(124, 58, 237, 0.35);
+/* The letter: ruled lines for the note */
+.letter {
+  box-shadow: 0 1.5rem 3rem -1rem rgb(12 30 70 / 0.45);
+}
+.letter-lines {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 calc(2em - 1px), rgb(20 32 63 / 0.4) calc(2em - 1px) 2em);
+  background-attachment: local;
+}
+.letter-select {
+  appearance: none;
+  padding-right: 1.4em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2314203f' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0.3em center / 0.62em;
 }
 
-.btn-gradient:active {
-  transform: translateY(1px) scale(0.98);
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    padding-inline: 1.75rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    transition: background-color 0.2s;
+  }
+  .btn:hover {
+    background: #ffffff;
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+  .btn-ink:hover {
+    background: #0b1838;
+  }
+  .line-link {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    font-size: 1.125rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 7px;
+  }
+  .line-link:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
-/* Soft card surface on dark bg */
-.card-surface {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.card-surface:hover {
-  border-color: rgba(129, 140, 248, 0.35);
-}
-
-/* Reduced motion: kill ambient loops and reveal transitions, keep content visible */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .blob-float-slow,
-  .blob-float-medium {
-    animation: none;
-  }
-
-  .animate-on-scroll {
-    transition: none !important;
-  }
-}
-
-/* Loading screen animations */
-@keyframes loadingLogoIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes loadingTextIn {
-  0% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes loadingOverlayOut {
-  0% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    pointer-events: none;
-  }
-}
-
-@keyframes circularReveal {
-  0% {
-    clip-path: circle(100% at 50% 50%);
-  }
-  100% {
-    clip-path: circle(0% at 50% 50%);
-  }
-}
-
-/* Showcase: "in development" chip — a slow pulse, not a blinking alarm */
-@keyframes vexPulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.35;
-    transform: scale(0.7);
-  }
-}
-.vex-pulse {
-  animation: vexPulse 2s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .vex-pulse {
-    animation: none;
   }
 }

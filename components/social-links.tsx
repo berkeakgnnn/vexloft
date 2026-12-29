@@ -23,7 +23,7 @@ export function SocialLinks({
             href={link.url}
             target="_blank"
             rel="noopener noreferrer me"
-            className="inline-flex items-center gap-2 min-h-[44px] text-sm text-gray-400 hover:text-white transition-colors duration-200"
+            className="inline-flex items-center gap-2 min-h-11 underline-offset-[6px] hover:underline"
           >
             <svg
               viewBox="0 0 24 24"

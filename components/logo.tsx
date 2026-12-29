@@ -42,14 +42,14 @@ export function LogoMark({
 export function Logo({ variant = "dark", className = "" }: LogoProps) {
   return (
     <span
-      className={`inline-flex items-baseline font-extrabold leading-none text-[1.95rem] tracking-[-0.035em] ${className}`}
+      className={`inline-flex items-baseline font-bold leading-none text-[2.05rem] tracking-[-0.02em] ${className}`}
       style={{
         color: inkColor[variant],
-        fontFamily: "var(--font-plus-jakarta), system-ui, sans-serif",
+        fontFamily: "var(--face-heading)",
       }}
     >
       <span className="sr-only">Vexloft</span>
-      <LogoMark variant={variant} className="h-[0.735em] w-auto -mr-[0.035em]" />
+      <LogoMark variant={variant} className="h-[0.66em] w-auto -mr-[0.02em]" />
       <span aria-hidden="true">exloft</span>
     </span>
   );

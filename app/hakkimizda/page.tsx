@@ -1,190 +1,81 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
-import Image from "next/image";
-import Link from "next/link";
-import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { AnimateOnScroll } from "@/components/shared/animate-on-scroll";
+import { Navbar } from "@/components/layout/navbar";
+import { Closing } from "@/components/shared/closing";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata(
   "Hakkımızda",
-  "Antalya merkezli yazılım stüdyosu Vexloft. Mobil uygulama, web platformu ve dijital altyapı çözümlerini uçtan uca üstleniyoruz.",
+  "Vexloft, Antalya'da yazılım ve kısa film stüdyosu. Tasarımı yapan, kodu yazan ve ürünü yayına alan aynı ekip.",
   "/hakkimizda",
 );
 
-interface Value {
-  number: string;
-  title: string;
-  description: string;
-}
-
-const values: Value[] = [
+const promises = [
   {
-    number: "01",
-    title: "Sahiplenme",
-    description:
-      "Projeyi teslim edip kaybolmuyoruz. Yayına aldığımız her ürünün arkasında duruyor, büyümesine eşlik ediyoruz.",
+    title: "Önce işinizi soruyoruz",
+    text: "Kim kullanacak, ne işe yarayacak? Tasarıma ondan sonra başlıyoruz.",
   },
   {
-    number: "02",
-    title: "Netlik",
-    description:
-      "Süreç boyunca ne yaptığımızı, neden yaptığımızı ve ne zaman biteceğini açıkça anlatıyoruz. Sürpriz yok.",
+    title: "Sizi habersiz bırakmıyoruz",
+    text: "Ne yaptığımızı, nedenini ve ne zaman biteceğini açıkça söylüyoruz.",
   },
   {
-    number: "03",
-    title: "Ürün Odağı",
-    description:
-      "Kod yazmak araç, çalışan ürün amaç. Her kararı kullanıcıya ve işinize katacağı değere göre veriyoruz.",
+    title: "Yayından sonra da buradayız",
+    text: "Hata çıkarsa düzeltiyoruz, güncellemeleri yapıyoruz.",
   },
 ];
 
 export default function HakkimizdaPage(): React.ReactElement {
   return (
-    <div className="noise-bg">
+    <>
       <Navbar />
-      <main
-        className="min-h-screen pt-32 pb-24"
-        style={{ backgroundColor: "#060a14" }}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Page header */}
-          <AnimateOnScroll className="mb-20 lg:mb-28">
-            <span className="inline-block text-xs font-semibold tracking-[6px] uppercase gradient-text mb-4">
-              HAKKIMIZDA
-            </span>
-            <h1
-              className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight max-w-3xl"
-              style={{
-                fontFamily: "var(--font-plus-jakarta), system-ui, sans-serif",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              İki kişilik ekip,
-              <br />
-              <span className="gradient-text">büyük sahiplenme.</span>
-            </h1>
-          </AnimateOnScroll>
+      <main>
+        <section className="relative flex min-h-[86svh] flex-col justify-end overflow-hidden bg-walnut px-6 pb-14 pt-40 sm:px-10 lg:px-16 lg:pb-20">
+          <picture>
+            <source media="(min-aspect-ratio: 11/10)" type="image/avif" srcSet="/giris/oda-ic-1920.avif 1920w, /giris/oda-ic-2880.avif 2880w" sizes="100vw" />
+            <source media="(min-aspect-ratio: 11/10)" type="image/webp" srcSet="/giris/oda-ic-1920.webp 1920w" sizes="100vw" />
+            <img
+              src="/giris/oda-dik-1080.webp"
+              alt="Stüdyonun içi: ceviz duvar, iki çalışma masası ve ekranlar."
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </picture>
+          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#160c07]/95 via-[#160c07]/55 to-[#160c07]/20" />
+          <h1 className="relative max-w-[17ch] text-balance font-heading text-[clamp(2.4rem,6.6vw,6rem)] font-bold leading-[0.99] tracking-[-0.027em]">
+            Konuştuğunuz kişi, işi yapan kişi.
+          </h1>
+        </section>
 
-          {/* Story: text + team photo (Unsplash) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-24 lg:mb-32">
-            <AnimateOnScroll className="lg:col-span-6">
-              <p
-                className="text-2xl md:text-3xl font-bold text-white leading-snug mb-8"
-                style={{
-                  fontFamily: "var(--font-plus-jakarta), system-ui, sans-serif",
-                }}
-              >
-                Vexloft, iki arkadaşın kurduğu Antalya merkezli bir yazılım
-                stüdyosu.
-              </p>
-              <div className="space-y-5 text-lg text-gray-400 leading-relaxed">
-                <p>
-                  Arada proje yöneticisi ya da aracı yok. Tasarımı yapan da,
-                  kodu yazan da, ürünü yayına alan da biziz; projenizde
-                  konuştuğunuz kişi doğrudan işi yapan kişi.
-                </p>
-                <p>
-                  Kurumsal web sitelerinden mobil oyunlara kadar farklı
-                  ölçeklerde ürünler tasarladık, geliştirdik ve yayına aldık.
-                  Mobil uygulama, web platformu ve QR menü sistemlerinde sürecin
-                  tamamını üstleniyoruz.
-                </p>
-              </div>
-              <blockquote className="mt-8 border-l-2 border-indigo-400 pl-5 text-lg text-white/90 leading-relaxed">
-                Bizim için iyi yazılım, teslim edildiği gün değil; aylar sonra
-                hâlâ sorunsuz çalıştığında başarılıdır.
-              </blockquote>
-              <ul className="mt-10 flex flex-wrap gap-3">
-                {[
-                  "2 kişilik çekirdek ekip",
-                  "Antalya",
-                  "Tasarım · Geliştirme · Yayın",
-                ].map((fact) => (
-                  <li
-                    key={fact}
-                    className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white/80"
-                  >
-                    {fact}
-                  </li>
-                ))}
-              </ul>
-            </AnimateOnScroll>
-            <AnimateOnScroll delay={150} className="lg:col-span-6 lg:pt-2">
-              <div className="relative overflow-hidden rounded-3xl border border-white/10 aspect-[4/3]">
-                <Image
-                  src="/images/hakkimizda-ikili-ekip.jpg"
-                  alt="Aynı masada kod üzerinde birlikte çalışan iki yazılımcı"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-[60%_50%]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#060a14]/70 via-transparent to-transparent" />
-                <p className="absolute bottom-5 left-6 text-sm font-semibold text-white/85">
-                  İki kişi, tek masa, uçtan uca ürün.
-                </p>
-              </div>
-            </AnimateOnScroll>
-          </div>
-
-          {/* Values */}
-          <div className="mb-24 lg:mb-32">
-            <AnimateOnScroll className="mb-12">
-              <h2
-                className="text-3xl md:text-4xl font-extrabold text-white"
-                style={{
-                  fontFamily: "var(--font-plus-jakarta), system-ui, sans-serif",
-                }}
-              >
-                Nasıl çalışıyoruz?
-              </h2>
-            </AnimateOnScroll>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {values.map((value, i) => (
-                <AnimateOnScroll key={value.number} delay={i * 120}>
-                  <div className="card-surface rounded-3xl p-8 h-full transition-colors duration-300">
-                    <span
-                      className="block text-5xl font-extrabold gradient-text opacity-30 mb-6"
-                      style={{
-                        fontFamily:
-                          "var(--font-plus-jakarta), system-ui, sans-serif",
-                      }}
-                    >
-                      {value.number}
-                    </span>
-                    <h3
-                      className="text-xl font-bold text-white mb-3"
-                      style={{
-                        fontFamily:
-                          "var(--font-plus-jakarta), system-ui, sans-serif",
-                      }}
-                    >
-                      {value.title}
-                    </h3>
-                    <p className="text-base text-gray-400 leading-relaxed">
-                      {value.description}
-                    </p>
-                  </div>
-                </AnimateOnScroll>
-              ))}
-            </div>
-          </div>
-
-          {/* Bottom CTA */}
-          <AnimateOnScroll className="text-center">
-            <p className="text-sm text-gray-400 mb-4">
-              Birlikte çalışmak ister misiniz?
+        <section className="grid gap-x-10 gap-y-8 bg-walnut px-6 pb-24 pt-10 text-[1.1875rem] leading-[1.55] sm:px-10 md:grid-cols-[5fr_7fr] md:text-[1.3125rem] lg:px-16 lg:pb-36">
+          <p className="max-w-[24rem] text-pretty font-semibold">Vexloft, Antalya&apos;da bir yazılım ve kısa film stüdyosu.</p>
+          <div className="max-w-[38rem] space-y-5 text-pretty">
+            <p>
+              Arada proje yöneticisi ya da aracı yok. Tasarımı yapan da, kodu yazan da, ürünü yayına
+              alan da biziz.
             </p>
-            <Link
-              href="/iletisim"
-              className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-white/80 hover:text-white transition-colors border-b border-white/30 hover:border-white"
-            >
-              Bize Ulaşın
-            </Link>
-          </AnimateOnScroll>
-        </div>
+            <p>
+              Diş kliniğinden tiyatroya, pilot uygulamasından telefon oyununa kadar farklı işler yaptık.
+              Müşteri işlerinin yanında kendi oyunlarımızı, uygulamalarımızı ve çizgi filmlerimizi de
+              yayınlıyoruz.
+            </p>
+          </div>
+        </section>
+
+        <section aria-labelledby="nasil">
+          <h2 id="nasil" className="panel pb-12 pt-20 lg:pb-16 lg:pt-32 font-heading text-[clamp(2.4rem,6vw,5.25rem)] font-bold leading-[1] tracking-[-0.025em]">
+            Nasıl çalışıyoruz
+          </h2>
+            {promises.map((p) => (
+              <div key={p.title} className="panel panel-row grid gap-x-10 gap-y-3 py-9 md:grid-cols-[5fr_7fr] md:py-12">
+                <h3 className="max-w-[16ch] font-heading text-[1.75rem] font-bold leading-[1.05] tracking-[-0.02em] md:text-[2.25rem]">{p.title}</h3>
+                <p className="max-w-[38rem] text-pretty text-[1.1875rem] leading-[1.5] md:text-[1.3125rem]">{p.text}</p>
+              </div>
+            ))}
+        </section>
+        <Closing>Aklınızdaki işi anlatın.</Closing>
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

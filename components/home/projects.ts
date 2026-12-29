@@ -1,160 +1,155 @@
-// Home page project showcase. Every project gets the same
-// asset pair (desktop + mobile shot of its live site) so none dominates.
+// All of our work: websites, apps, games. Longer texts live in
+// app/web-projelerimiz/page.tsx: when a public fact changes, update both.
 export interface ShowcaseProject {
   id: string;
   name: string;
-  category: string;
+  kind: string;
   description: string;
   url: string;
   domain: string;
-  desktop: string;
-  mobile: string;
-  accent: string;
-  glow: string;
+  short?: string; // where the full name does not fit
+}
+
+function project(
+  id: string,
+  name: string,
+  kind: string,
+  description: string,
+  url: string,
+  /** the address as people read it, where the link itself is encoded */
+  domain: string = new URL(url).hostname.replace(/^www\./, ""),
+): ShowcaseProject {
+  return {
+    id,
+    name,
+    kind,
+    description,
+    url,
+    domain,
+  };
 }
 
 export const showcaseProjects: ShowcaseProject[] = [
-  {
-    id: "queenspalace",
-    name: "Queens Palace",
-    category: "Mobil oyun + site",
-    description:
-      "Saf mantık kraliçe bulmacası. 1.000 bölüm, 10 saray odası, herkes için aynı Günlük Bulmaca. App Store'da yayında.",
-    url: "https://queenspalace.vexloft.com",
-    domain: "queenspalace.vexloft.com",
-    desktop: "/showcase/queenspalace-desktop.jpg",
-    mobile: "/showcase/queenspalace-mobile.jpg",
-    accent: "#f4c66a",
-    glow: "rgba(168, 85, 247, 0.45)",
-  },
-  {
-    id: "animyst",
-    name: "AniMyst",
-    category: "Mobil oyun + site",
-    description:
-      "Bulanık görselden anime karakterini bil, paket aç, 600 kart topla. Günlük meydan okuma ve aylık sıralama.",
-    url: "https://animyst.vexloft.com",
-    domain: "animyst.vexloft.com",
-    desktop: "/showcase/animyst-desktop.jpg",
-    mobile: "/showcase/animyst-mobile.jpg",
-    accent: "#e879f9",
-    glow: "rgba(217, 70, 239, 0.42)",
-  },
-  {
-    id: "denta7",
-    name: "Denta7",
-    category: "Klinik web sitesi",
-    description:
-      "Kepez'deki ağız ve diş sağlığı polikliniği için TR/EN site. Tedaviler, ilk ziyaret adımları, 3D implant anlatımı ve randevu talebi.",
-    url: "https://www.denta7.com",
-    domain: "denta7.com",
-    desktop: "/showcase/denta7-desktop.jpg",
-    mobile: "/showcase/denta7-mobile.jpg",
-    accent: "#d9b77e",
-    glow: "rgba(45, 120, 100, 0.40)",
-  },
-  {
-    id: "surekli-tiyatro",
-    name: "Sürekli Tiyatro",
-    category: "Tiyatro sitesi + CMS",
-    description:
-      "Antalya'daki Sürekli Tiyatro'nun sitesi ve yönetim paneli. Oyunlar, gösterim takvimi, koltuk durumu ve Biletinial bilet bağlantıları; atölyelere başvuru formu. Tiyatro hepsini kendi panelinden güncelliyor.",
-    url: "https://sureklitiyatro.com",
-    domain: "sureklitiyatro.com",
-    desktop: "/showcase/surekli-tiyatro-desktop.jpg",
-    mobile: "/showcase/surekli-tiyatro-mobile.jpg",
-    accent: "#e9c11a",
-    glow: "rgba(233, 193, 26, 0.35)",
-  },
-  {
-    id: "loc",
-    name: "Loc",
-    category: "iOS + Android uygulama + site",
-    description:
-      "81 ili kapsayan sosyal harita. Gittiğin mekânda bir kare bırakırsın, kare haritada o mekânın üstünde 24 saat kalır. Sohbet iki taraf da kabul edince açılır, canlı konum paylaşılmaz. iOS ve Android'de kapalı beta.",
-    url: "https://loc.vexloft.com",
-    domain: "loc.vexloft.com",
-    desktop: "/showcase/loc-desktop.jpg",
-    mobile: "/showcase/loc-mobile.jpg",
-    accent: "#3dd6de",
-    glow: "rgba(0, 124, 137, 0.45)",
-  },
-  {
-    id: "blobs",
-    name: "Blobs vs Humans",
-    category: "iOS oyun + site",
-    description:
-      "Piksel sanatlı şerit savunma oyunu. Uçan dairen bir tarlaya düştü, komşular dirgenle geliyor. 24 blob dizip insanların numaralarını öğren, herkesi eve götür. App Store'da yayında.",
-    url: "https://blobsvshumans.vexloft.com",
-    domain: "blobsvshumans.vexloft.com",
-    desktop: "/showcase/blobs-desktop.jpg",
-    mobile: "/showcase/blobs-mobile.jpg",
-    accent: "#f2e08a",
-    glow: "rgba(45, 212, 191, 0.35)",
-  },
-  {
-    id: "hollowcall",
-    name: "Hollowcall",
-    category: "iOS oyun + site",
-    description:
-      "Kulaklık için tasarlanmış, seslendirmeli korku hikâyesi. Ormandaki şey duyduğu sesleri taklit edip sana adınla sesleniyor; kime cevap vereceğine sen karar veriyorsun. 55 son. App Store'da yayında.",
-    url: "https://hollowcall.vexloft.com",
-    domain: "hollowcall.vexloft.com",
-    desktop: "/showcase/hollowcall-desktop.jpg",
-    mobile: "/showcase/hollowcall-mobile.jpg",
-    accent: "#e8692e",
-    glow: "rgba(232, 105, 46, 0.32)",
-  },
-  {
-    id: "astra",
-    name: "ASTRA",
-    category: "iOS + Android oyun + site",
-    description:
-      "Yıldız atlası gibi çizilmiş 2–5 dakikalık sinerji roguelike. 5×5 gökyüzü, takımyıldızlar, günlük ortak gökyüzü. iOS ve Android için hazırlanıyor.",
-    url: "https://astra.vexloft.com",
-    domain: "astra.vexloft.com",
-    desktop: "/showcase/astra-desktop.jpg",
-    mobile: "/showcase/astra-mobile.jpg",
-    accent: "#e9d5a1",
-    glow: "rgba(234, 179, 8, 0.28)",
-  },
-  {
-    id: "sizzle",
-    name: "Sizzle Street",
-    category: "iOS + Android oyun + site",
-    description:
-      "Sokak lezzetleri düellosu. Tezgâhını diz, 20 saniyelik akşam kalabalığı kendiliğinden oynasın; müşteri en lezzetli tezgâha yürür. App Store'da yayında, Android sürümü hazırlanıyor.",
-    url: "https://sizzle.vexloft.com",
-    domain: "sizzle.vexloft.com",
-    desktop: "/showcase/sizzle-desktop.jpg",
-    mobile: "/showcase/sizzle-mobile.jpg",
-    accent: "#ffc857",
-    glow: "rgba(255, 122, 61, 0.40)",
-  },
-  {
-    id: "pacopilot",
-    name: "PA Copilot",
-    category: "iOS + Android uygulama + site",
-    description:
-      "Pilotlar için anons yardımcısı. Uçuşu bir kez girin; anons İngilizce, Türkçe ve Almanca hazır. Tamamen çevrimdışı. iOS ve Android için.",
-    url: "https://pacopilot.vexloft.com",
-    domain: "pacopilot.vexloft.com",
-    desktop: "/showcase/pacopilot-desktop.jpg",
-    mobile: "/showcase/pacopilot-mobile.jpg",
-    accent: "#67d4f5",
-    glow: "rgba(56, 189, 248, 0.38)",
-  },
-  {
-    id: "alkor",
-    name: "Alkor Cephe Sistemleri",
-    category: "Kurumsal web + CMS",
-    description:
-      "Çok dilli kurumsal site ve içerik paneli. Projeler, hizmetler ve medya tek yerden yönetiliyor.",
-    url: "https://alkorcephesistemleri.com/tr",
-    domain: "alkorcephesistemleri.com",
-    desktop: "/showcase/alkor-desktop.jpg",
-    mobile: "/showcase/alkor-mobile.jpg",
-    accent: "#d4b46a",
-    glow: "rgba(59, 130, 246, 0.35)",
-  },
+  project(
+    "surekli-tiyatro",
+    "Sürekli Tiyatro",
+    "Tiyatro sitesi ve yönetim paneli",
+    "Oyunlar, gösterim takvimi ve koltuk durumu tek yerde. Tiyatro bütün içeriği kendi panelinden güncelliyor.",
+    "https://sureklitiyatro.com",
+  ),
+  project(
+    "denta7",
+    "Denta7",
+    "Klinik web sitesi",
+    "Kepez'deki ağız ve diş sağlığı polikliniği için Türkçe ve İngilizce site. Tedaviler, üç boyutlu implant anlatımı ve randevu talebi.",
+    "https://www.denta7.com",
+  ),
+  project(
+    "alkor",
+    "Alkor Cephe Sistemleri",
+    "Kurumsal site ve içerik paneli",
+    "Çok dilli kurumsal site. Projeler, hizmetler ve görseller tek panelden yönetiliyor.",
+    "https://alkorcephesistemleri.com/tr",
+  ),
+  project(
+    "akay",
+    "Akay İnşaat",
+    "Kurumsal site ve yönetim paneli",
+    "Villa yapan firmanın Türkçe, İngilizce ve Arapça sitesi. Projeler ilk çiziminden şantiyesine kadar fotoğraflarla anlatılıyor.",
+    "https://xn--akayinaat-52b.com/tr",
+    "akayinşaat.com",
+  ),
+  project(
+    "barbersparis",
+    "Barber's Paris",
+    "Berber sitesi ve online randevu",
+    "Konyaaltı'ndaki berber salonunun sitesi. Müşteri hizmeti, berberi ve saati seçiyor, üye olmadan randevusunu alıyor.",
+    "https://barbersparis.com",
+  ),
+  project(
+    "loc",
+    "Loc",
+    "iOS ve Android uygulama",
+    "81 ili kapsayan sosyal harita. Gittiğiniz mekâna bıraktığınız kare haritada 24 saat kalıyor. Kapalı betada.",
+    "https://loc.vexloft.com",
+  ),
+  project(
+    "pacopilot",
+    "PA Copilot",
+    "iOS ve Android uygulama",
+    "Pilotlar için anons yardımcısı. Uçuş bir kez giriliyor, anonslar İngilizce, Türkçe ve Almanca hazırlanıyor. İnternetsiz çalışıyor.",
+    "https://pacopilot.vexloft.com",
+  ),
+  project(
+    "zamlandi",
+    "Zamlandı",
+    "iOS uygulama",
+    "Aboneliklerinize zam geldiğinde haber veren uygulama. Zammın aylık toplamınıza etkisini hemen görüyorsunuz. App Store'da yayında.",
+    "https://zamlandi.vexloft.com",
+  ),
+  project(
+    "queenspalace",
+    "Queens Palace",
+    "Mobil oyun",
+    "Kraliçe yerleştirme bulmacası. 1.000 bölüm, 10 saray odası ve herkese aynı Günlük Bulmaca. App Store'da yayında.",
+    "https://queenspalace.vexloft.com",
+  ),
+  project(
+    "animyst",
+    "AniMyst",
+    "Mobil oyun",
+    "Bulanık görselden anime karakterini tahmin etme oyunu. 600 kartlık koleksiyon, günlük meydan okuma ve aylık sıralama. App Store'da yayında.",
+    "https://animyst.vexloft.com",
+  ),
+  project(
+    "elevatorking",
+    "Elevator King",
+    "Mobil oyun",
+    "Komi olarak başladığınız otel oyunu. Misafirleri asansörle taşıyıp yeni katlar açıyorsunuz, her kat başka bir dünya. App Store ve Google Play'e hazırlanıyor.",
+    "https://elevatorking.vexloft.com",
+  ),
+  project(
+    "astra",
+    "ASTRA",
+    "Mobil oyun",
+    "Yıldız atlası gibi çizilmiş, iki ile beş dakikada oynanan bir strateji oyunu. Herkese aynı Günün Gökyüzü.",
+    "https://astra.vexloft.com",
+  ),
+  project(
+    "sizzle",
+    "Sizzle Street",
+    "Mobil oyun",
+    "Sokak lezzetleri düellosu. Tezgâhınızı diziyorsunuz, akşam kalabalığı en lezzetli tezgâha yürüyor. App Store'da yayında.",
+    "https://sizzle.vexloft.com",
+  ),
+  project(
+    "blobs",
+    "Blobs vs Humans",
+    "Mobil oyun",
+    "Piksel sanatlı şerit savunma oyunu. Beş dünya, 24 blob. App Store'da yayında.",
+    "https://blobsvshumans.vexloft.com",
+  ),
+  project(
+    "hollowcall",
+    "Hollowcall",
+    "Mobil oyun",
+    "Kulaklık için tasarlanmış, baştan sona seslendirilmiş korku hikâyesi. 55 farklı son. App Store'da yayında.",
+    "https://hollowcall.vexloft.com",
+  ),
+  project(
+    "5clues",
+    "5Clues",
+    "Günlük dedektiflik oyunu, hazırlanıyor",
+    "1923-1950 İstanbul'unda geçen bir dedektiflik oyunu. Beş kanıttan suçluyu, yöntemi ve yalan ifadeyi buluyorsunuz. İlk dosyalar hazırlanıyor.",
+    "https://5clues.xyz",
+  ),
 ];
+
+// The eight the studio is dressed for (scripts/cephe/esya.py draws a room for
+// each). The walk goes from the brightest room to the darkest, towards midnight.
+const ROOMS = ["surekli-tiyatro", "barbersparis", "alkor", "loc", "zamlandi", "astra", "5clues", "hollowcall"];
+const SHORT: Record<string, string> = { alkor: "Alkor", denta7: "Denta7" };
+
+for (const p of showcaseProjects) p.short = SHORT[p.id];
+
+export const roomProjects: ShowcaseProject[] = ROOMS.flatMap((id) => showcaseProjects.filter((p) => p.id === id));

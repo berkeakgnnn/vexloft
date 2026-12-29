@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 // Self-hosted fonts (bundled from node_modules): builds never depend on
 // Google Fonts being reachable, and latin-ext covers ş, ğ, ı, İ.
-import "@fontsource-variable/plus-jakarta-sans";
-import "@fontsource-variable/inter";
+import "@fontsource-variable/afacad-flux";
+import "@fontsource-variable/sofia-sans";
 import "./globals.css";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { CookieConsent } from "@/components/analytics/cookie-consent";
@@ -28,6 +28,9 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: [
     "Mobil Uygulama Geliştirme",
+    "Mobil Oyun Geliştirme",
+    "Kısa Film",
+    "3D Animasyon",
     "React Native",
     "Web Tasarım",
     "Web Sitesi",
@@ -97,6 +100,8 @@ const jsonLd = {
       areaServed: "TR",
       knowsAbout: [
         "Mobil uygulama geliştirme",
+        "Mobil oyun geliştirme",
+        "Üç boyutlu kısa film",
         "Web tasarım ve geliştirme",
         "E-ticaret",
         "QR menü sistemleri",
@@ -120,7 +125,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="tr" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-[#060a14] text-white">
+      <body className="flex min-h-full flex-col bg-night text-cream">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

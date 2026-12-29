@@ -1,311 +1,284 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
-import { Navbar } from "@/components/layout/navbar";
+import Image from "next/image";
 import { Footer } from "@/components/layout/footer";
-import {
-  WebProjectCard,
-  type WebProject,
-} from "@/components/web-projelerimiz/web-project-card";
+import { Navbar } from "@/components/layout/navbar";
+import { Closing } from "@/components/shared/closing";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata(
-  "Projelerimiz",
-  "Vexloft tarafından hayata geçirilen web platformları, SaaS ürünleri ve mobil uygulamalar.",
+  "İşlerimiz",
+  "Vexloft'un yaptığı web siteleri, mobil uygulamalar ve oyunlar: Denta7, Sürekli Tiyatro, Barber's Paris, Queens Palace, AniMyst, Loc ve diğerleri.",
   "/web-projelerimiz",
 );
 
-// Etiketler projelerin gerçek stack'i — vitrinde yalnızca doğru bilgi durur.
-const projects: WebProject[] = [
+// Only what is true today: store and beta facts were checked in the App Store
+// on 29 December 2026. The short versions for the home page are in
+// components/home/projects.ts; when a fact changes, update both.
+interface Work {
+  id: string;
+  name: string;
+  kind: string;
+  description: string;
+  link?: { label: string; url: string };
+  /** one picture of the site, or three phone screens */
+  images: string[];
+}
+
+const appStore = (id: string): Work["link"] => ({
+  label: "App Store'da açın",
+  url: `https://apps.apple.com/app/id${id}`,
+});
+const site = (domain: string, url = `https://${domain}`): Work["link"] => ({
+  label: domain,
+  url,
+});
+const phones = (folder: string, type: "jpg" | "png"): string[] =>
+  [1, 2, 3].map((n) => `/projects/${folder}/${n}.${type}`);
+
+const groups: { title: string; works: Work[] }[] = [
   {
-    id: "barberbook",
-    name: "BarberBook",
-    description:
-      "Berber, kuaför ve dövme stüdyoları için çok kiracılı randevu platformu. Her işletme kendi temasıyla hazır bir sayfaya, takvime ve müşteri geçmişine sahip oluyor; müşteri üye olmadan randevusunu alıyor.",
-    badge: "SaaS Platform",
-    status: "live",
-    tags: ["Next.js 16", "PostgreSQL", "Multi-tenant", "Özel Domain", "SMS"],
-    href: "https://arfabarbershop.online",
-    visual: {
-      kind: "browser",
-      image: "/projects/barberbook.jpg",
-      url: "arfabarbershop.online",
-    },
-  },
-  {
-    id: "zamlandi",
-    name: "Zamlandı",
-    description:
-      "Aboneliklerine zam geldiğinde ilk haber veren uygulama. Fiyat değişimini biz takip ediyoruz; kullanıcı bildirimi alıyor ve zammın kendi aylık toplamına etkisini görüyor.",
-    badge: "iOS Uygulama",
-    status: "live",
-    tags: ["React Native", "Expo", "Push Bildirim", "Otonom Zam Takibi"],
-    href: "https://apps.apple.com/app/id6790537389",
-    visual: {
-      kind: "phones",
-      images: [
-        "/projects/zamlandi/1.png",
-        "/projects/zamlandi/2.png",
-        "/projects/zamlandi/3.png",
-      ],
-    },
-  },
-  {
-    id: "denta7",
-    name: "Denta7",
-    description:
-      "Kepez'deki ağız ve diş sağlığı polikliniği için iki dilli tanıtım sitesi. Tedaviler tek tek anlatılıyor, ilk ziyaretin beş adımı ve sık sorulanlar hazır; implant sayfasında 3D diş modeli var. Hasta formdan ya da WhatsApp'tan randevu talebi bırakıyor.",
-    badge: "Kurumsal Web",
-    status: "live",
-    tags: ["Next.js 16", "Three.js", "TR / EN", "Randevu Formu", "SEO"],
-    href: "https://www.denta7.com",
-    visual: {
-      kind: "browser",
-      image: "/projects/denta7-site.jpg",
-      url: "denta7.com",
-    },
-  },
-  {
-    id: "surekli-tiyatro",
-    name: "Sürekli Tiyatro",
-    description:
-      "Antalya'daki aile tiyatrosu için site ve yönetim paneli. Repertuvar, gösterim takvimi ve her gösterimin koltuk durumu tek yerde; bilet Biletinial'dan, soru WhatsApp'tan. Atölyelere siteden başvuruluyor. Tiyatro oyun, tarih, haber ve sayfa metinlerini kod bilmeden panelden yönetiyor.",
-    badge: "Kurumsal Web",
-    status: "live",
-    tags: [
-      "Next.js 16",
-      "Payload CMS",
-      "Gösterim Takvimi",
-      "Başvuru Formu",
-      "SEO",
+    title: "Web siteleri",
+    works: [
+      {
+        id: "surekli-tiyatro",
+        name: "Sürekli Tiyatro",
+        kind: "Tiyatro sitesi ve yönetim paneli",
+        description:
+          "Antalya'daki aile tiyatrosunun sitesi. Repertuvar, gösterim takvimi ve her gösterimin koltuk durumu tek yerde. Bilet Biletinial'dan alınıyor, atölyelere siteden başvuruluyor. Tiyatro oyunları, tarihleri ve metinleri kod bilmeden panelden yönetiyor.",
+        link: site("sureklitiyatro.com"),
+        images: ["/projects/surekli-tiyatro-site.jpg"],
+      },
+      {
+        id: "denta7",
+        name: "Denta7",
+        kind: "Klinik web sitesi",
+        description:
+          "Kepez'deki ağız ve diş sağlığı polikliniği için Türkçe ve İngilizce site. Tedaviler tek tek anlatılıyor, implant sayfasında üç boyutlu diş modeli var. Hasta formdan ya da WhatsApp'tan randevu istiyor.",
+        link: site("denta7.com", "https://www.denta7.com"),
+        images: ["/projects/denta7-site.jpg"],
+      },
+      {
+        id: "barbersparis",
+        name: "Barber's Paris",
+        kind: "Berber sitesi ve online randevu",
+        description:
+          "Konyaaltı'ndaki berber salonunun sitesi. Hizmetler, fiyatlar ve salonun fotoğrafları tek sayfada. Müşteri hizmeti, berberi ve saati seçiyor, üye olmadan randevusunu alıyor. Altyapısı BarberBook.",
+        link: site("barbersparis.com"),
+        images: ["/projects/barbersparis-site.jpg"],
+      },
+      {
+        id: "barberbook",
+        name: "BarberBook",
+        kind: "Randevu platformu",
+        description:
+          "Berber, kuaför ve dövme stüdyoları için. Her işletmenin kendi sayfası, takvimi ve müşteri geçmişi var. Müşteri üye olmadan randevu alıyor.",
+        link: site("arfabarbershop.online"),
+        images: ["/projects/barberbook.jpg"],
+      },
+      {
+        id: "alkor",
+        name: "Alkor Cephe Sistemleri",
+        kind: "Kurumsal site ve içerik paneli",
+        description:
+          "Çok dilli kurumsal site. Sayfalar, hizmetler, projeler ve görseller tek panelden yönetiliyor.",
+        link: site("alkorcephesistemleri.com", "https://alkorcephesistemleri.com/tr"),
+        images: ["/projects/alkor-cms.jpg"],
+      },
+      {
+        id: "akay",
+        name: "Akay İnşaat",
+        kind: "Kurumsal site ve yönetim paneli",
+        description:
+          "Villa projeleri yapan firmanın Türkçe, İngilizce ve Arapça sitesi. Her proje ilk çiziminden şantiyesine kadar fotoğraflarla anlatılıyor. Firma projelerini ve fotoğraflarını kendi panelinden ekliyor.",
+        link: site("akayinşaat.com", "https://xn--akayinaat-52b.com/tr"),
+        images: ["/projects/akay-site.jpg"],
+      },
     ],
-    href: "https://sureklitiyatro.com",
-    visual: {
-      kind: "browser",
-      image: "/projects/surekli-tiyatro-site.jpg",
-      url: "sureklitiyatro.com",
-    },
   },
   {
-    id: "queenspalace",
-    name: "Queens Palace",
-    description:
-      "Saf mantık kraliçe bulmacası: her satıra, sütuna ve renk bölgesine bir kraliçe. 1.000 bölüm, 10 saray odası ve herkes için aynı Günlük Bulmaca. Tanıtım sitesinde 1. bölüm tarayıcıda oynanabiliyor. iPhone'da App Store'da yayında.",
-    badge: "iOS Oyun",
-    status: "live",
-    tags: ["React Native", "Expo", "Next.js", "8 Dil"],
-    href: "https://apps.apple.com/app/id6818169394",
-    visual: {
-      kind: "browser",
-      image: "/projects/queenspalace-site.jpg",
-      url: "queenspalace.vexloft.com",
-    },
+    title: "Uygulamalar",
+    works: [
+      {
+        id: "zamlandi",
+        name: "Zamlandı",
+        kind: "iOS uygulama",
+        description:
+          "Aboneliklerinize zam geldiğinde haber veren uygulama. Fiyatları biz takip ediyoruz, siz bildirimi alıyor ve zammın aylık toplamınıza etkisini görüyorsunuz.",
+        link: appStore("6790537389"),
+        images: phones("zamlandi", "png"),
+      },
+      {
+        id: "loc",
+        name: "Loc",
+        kind: "iOS ve Android uygulama, kapalı betada",
+        description:
+          "81 ili kapsayan sosyal harita. Gittiğiniz mekâna bir kare bırakıyorsunuz, kare haritada 24 saat kalıyor. Canlı konum paylaşılmıyor, sohbet ancak iki taraf da kabul edince açılıyor.",
+        link: site("loc.vexloft.com"),
+        images: ["/projects/loc.jpg"],
+      },
+      {
+        id: "pacopilot",
+        name: "PA Copilot",
+        kind: "iOS ve Android uygulama, hazırlanıyor",
+        description:
+          "Havayolu pilotları için yolcu anonsu yardımcısı. Uçuş bir kez giriliyor, on anons tipi İngilizce, Türkçe ve Almanca hazırlanıyor ve büyük yazıyla okunuyor. İnternetsiz çalışıyor.",
+        link: site("pacopilot.vexloft.com"),
+        images: phones("pacopilot", "jpg"),
+      },
+    ],
   },
   {
-    id: "animyst",
-    name: "AniMyst",
-    description:
-      "Anime karakter tahmin ve kart koleksiyon oyunu. Bulanık görselden karakteri bil, paket aç, 600 kart topla; günlük meydan okuma ve aylık liderlik tablosu.",
-    badge: "iOS Oyun",
-    status: "live",
-    tags: ["React Native", "Expo", "Gacha Sistemi", "Liderlik Tablosu"],
-    href: "https://animyst.vexloft.com",
-    visual: {
-      kind: "browser",
-      image: "/projects/animyst-site.jpg",
-      url: "animyst.vexloft.com",
-    },
-  },
-  {
-    id: "loc",
-    name: "Loc",
-    description:
-      "Konum tabanlı sosyal harita. Gittiğin mekânı seçip uygulama içi kamerayla anlık bir kare bırakıyorsun; kare o mekânın üstünde 24 saat kalıyor, sonra haritadan kalkıyor. Kareni görenler istek atıyor, sohbet ancak iki taraf da kabul edince açılıyor. Canlı konum takibi yok: paylaşılan şey bulunduğun nokta değil, gittiğin mekân. Harita 81 ili kapsıyor. Kapalı betada (iOS'ta TestFlight, Android'de Google Play iç test); App Store başvurusu hazırlanıyor.",
-    badge: "iOS + Android Uygulama",
-    status: "building",
-    tags: ["React Native", "Expo", "Fastify", "PostGIS", "MapLibre", "TR / EN"],
-    href: "https://loc.vexloft.com",
-    visual: {
-      kind: "browser",
-      image: "/projects/loc.jpg",
-      url: "loc.vexloft.com",
-    },
-  },
-  {
-    id: "blobs",
-    name: "Blobs vs Humans",
-    description:
-      "Piksel sanatlı şerit savunma oyunu. Uçan dairen bir tarlaya düştü ve komşular dirgenle geliyor. Beş şeritte blob'larını diz; her blob karşılaştığı insanı inceliyor ve üstüne ikinci bir kopya bırakınca onun gücünü kazanıyor. Beş dünyada 24 blob, ek paketler isteğe bağlı. App Store'da yayında.",
-    badge: "iOS Oyun",
-    status: "live",
-    tags: ["React Native", "Expo", "Skia", "Piksel Sanat"],
-    href: "https://apps.apple.com/app/id6833511737",
-    visual: {
-      kind: "browser",
-      image: "/projects/blobs-site.jpg",
-      url: "blobsvshumans.vexloft.com",
-    },
-  },
-  {
-    id: "hollowcall",
-    name: "Hollowcall",
-    description:
-      "Kulaklık için tasarlanmış, baştan sona seslendirilmiş korku hikâyesi. Harlow State Forest'ta kaybolan bir belgesel ekibini arıyorsun; ormandaki şey duyduğu her sesi öğrenip sana o sesle sesleniyor. Hangisine cevap vereceğin, kime güveneceğin senin seçimin: 55 farklı son. Altyazı ve menüler dokuz dilde. App Store'da yayında.",
-    badge: "iOS Oyun",
-    status: "live",
-    tags: ["React Native", "Expo", "Seslendirme", "55 Son", "9 Dil"],
-    href: "https://apps.apple.com/app/id6826704291",
-    visual: {
-      kind: "browser",
-      image: "/projects/hollowcall-site.jpg",
-      url: "hollowcall.vexloft.com",
-    },
-  },
-  {
-    id: "sizzle",
-    name: "Sizzle Street",
-    description:
-      "Sıcacık bir sokak lezzetleri düellosu. Gece pazarından ocak ve malzeme al, tezgâhına diz; 20 saniyelik akşam kalabalığı kendiliğinden oynanıyor ve müşteri en lezzetli tezgâha yürüyor. Gerçek oyuncuların tezgâhlarına karşı asenkron düello, herkese aynı Bugünün Pazarı ve altı hayvan şef. App Store'da yayında, Android sürümü Google Play'e hazırlanıyor.",
-    badge: "iOS + Android Oyun",
-    status: "live",
-    tags: ["React Native", "Expo", "Fastify", "PostgreSQL", "TR / EN"],
-    href: "https://apps.apple.com/app/id6820246758",
-    visual: {
-      kind: "phones",
-      images: [
-        "/projects/sizzle/1.jpg",
-        "/projects/sizzle/2.jpg",
-        "/projects/sizzle/3.jpg",
-      ],
-    },
-  },
-  {
-    id: "astra",
-    name: "ASTRA",
-    description:
-      "Antika bir yıldız atlası gibi çizilmiş 2–5 dakikalık sinerji roguelike. 5×5 gökyüzüne sembol diz; her sembol komşusunu dönüştürüyor, çarpıyor ya da yeniden tetikliyor. Takımyıldızı tamamla, kuralları değiştiren Kozmik Yasalar bağla. Herkese aynı Günün Gökyüzü, seri ve liderlik tablosu. iOS'ta App Store incelemesinde, Android sürümü Google Play'e hazırlanıyor.",
-    badge: "iOS + Android Oyun",
-    status: "building",
-    tags: ["React Native", "Expo", "Fastify", "PostgreSQL", "TR / EN"],
-    href: "https://astra.vexloft.com",
-    visual: {
-      kind: "phones",
-      images: [
-        "/projects/astra/1.jpg",
-        "/projects/astra/2.jpg",
-        "/projects/astra/3.jpg",
-      ],
-    },
-  },
-  {
-    id: "pacopilot",
-    name: "PA Copilot",
-    description:
-      "Havayolu pilotları için yolcu anonsu yardımcısı. Uçuşu bir kez girin; boarding'den divert'e 10 anons tipi İngilizce, Türkçe ve Almanca hazır, büyük yazılı teleprompter'dan okunuyor. Cihaz üstü doğal sesle prova, tamamen çevrimdışı. iOS'ta App Store incelemesinde, Android sürümü Google Play'e hazırlanıyor.",
-    badge: "iOS + Android Uygulama",
-    status: "building",
-    tags: ["React Native", "Expo", "On-device TTS", "EN / TR / DE"],
-    href: "https://pacopilot.vexloft.com",
-    visual: {
-      kind: "phones",
-      images: [
-        "/projects/pacopilot/1.jpg",
-        "/projects/pacopilot/2.jpg",
-        "/projects/pacopilot/3.jpg",
-      ],
-    },
-  },
-  {
-    id: "alkor-cms",
-    name: "Alkor CMS",
-    description:
-      "Çok dilli içerik yönetim sistemi. Sayfalar, hizmetler, projeler ve medya kütüphanesi tek panelden yönetiliyor.",
-    badge: "CMS",
-    status: "live",
-    tags: ["Next.js", "Multi-language", "Admin Panel", "REST API"],
-    href: "https://alkorcephesistemleri.com/tr",
-    visual: {
-      kind: "browser",
-      image: "/projects/alkor-cms.jpg",
-      url: "alkorcephesistemleri.com",
-    },
+    title: "Oyunlar",
+    works: [
+      {
+        id: "queenspalace",
+        name: "Queens Palace",
+        kind: "iOS oyun",
+        description:
+          "Her satıra, sütuna ve renge bir kraliçe. 1.000 bölüm, 10 saray odası ve herkese aynı Günlük Bulmaca. Sekiz dilde. İlk bölümü sitesinde tarayıcıdan oynayabilirsiniz.",
+        link: appStore("6818169394"),
+        images: ["/projects/queenspalace-site.jpg"],
+      },
+      {
+        id: "hollowcall",
+        name: "Hollowcall",
+        kind: "iOS oyun",
+        description:
+          "Kulaklık için tasarlanmış, baştan sona seslendirilmiş korku hikâyesi. Ormandaki şey duyduğu her sesi taklit ediyor. Kime cevap vereceğinizi siz seçiyorsunuz: 55 farklı son.",
+        link: appStore("6826704291"),
+        images: ["/projects/hollowcall-site.jpg"],
+      },
+      {
+        id: "sizzle",
+        name: "Sizzle Street",
+        kind: "iOS oyun",
+        description:
+          "Sokak lezzetleri düellosu. Gece pazarından malzeme alıp tezgâhınızı diziyorsunuz, 20 saniyelik akşam kalabalığı en lezzetli tezgâha yürüyor. Rakipleriniz gerçek oyuncuların tezgâhları.",
+        link: appStore("6820246758"),
+        images: phones("sizzle", "jpg"),
+      },
+      {
+        id: "animyst",
+        name: "AniMyst",
+        kind: "iOS oyun",
+        description:
+          "Bulanık görselden anime karakterini tahmin etme oyunu. 600 kartlık koleksiyon, günlük meydan okuma ve aylık sıralama.",
+        link: appStore("6786710063"),
+        images: ["/projects/animyst-site.jpg"],
+      },
+      {
+        id: "blobs",
+        name: "Blobs vs Humans",
+        kind: "iOS oyun",
+        description:
+          "Piksel sanatlı şerit savunma oyunu. Uçan daireniz bir tarlaya düşüyor, komşular dirgenle geliyor. Beş dünya, 24 blob.",
+        link: appStore("6833511737"),
+        images: ["/projects/blobs-site.jpg"],
+      },
+      {
+        id: "elevatorking",
+        name: "Elevator King",
+        kind: "iOS ve Android oyun, hazırlanıyor",
+        description:
+          "Üç boyutlu otel oyunu. Komi olarak başlıyor, misafirleri asansörle taşıyor, kazandıkça yeni katlar ve binalar açıyorsunuz. Yirmi ayrı dünya var, asansör de hiç susmuyor.",
+        link: site("elevatorking.vexloft.com"),
+        images: ["/projects/elevatorking-site.jpg"],
+      },
+      {
+        id: "astra",
+        name: "ASTRA",
+        kind: "iOS ve Android oyun, hazırlanıyor",
+        description:
+          "Eski bir yıldız atlası gibi çizilmiş, iki ile beş dakikada oynanan strateji oyunu. Gökyüzüne dizdiğiniz her sembol komşusunu değiştiriyor. Herkese aynı Günün Gökyüzü.",
+        link: site("astra.vexloft.com"),
+        images: phones("astra", "jpg"),
+      },
+      {
+        id: "5clues",
+        name: "5Clues",
+        kind: "Günlük dedektif bilmecesi, hazırlanıyor",
+        description:
+          "Tarayıcıda oynanan günlük bilmece. Her dosya 1923-1950 İstanbul'unda geçiyor. Beş kanıtı okuyup suçluyu, yöntemi ve yalan ifadeyi buluyorsunuz. İlk dosyalar hazırlanıyor.",
+        link: site("5clues.xyz"),
+        images: ["/projects/5clues-site.jpg"],
+      },
+    ],
   },
 ];
 
-export default function WebProjelerimizPage(): React.ReactElement {
-  const [featured, pairLeft, pairRight, ...rest] = projects;
-
+function WorkRow({ work, flip, first }: { work: Work; flip: boolean; first: boolean }): React.ReactElement {
+  const single = work.images.length === 1;
   return (
-    <div className="noise-bg">
-      <Navbar />
-
-      <main className="min-h-screen" style={{ backgroundColor: "#060a14" }}>
-        {/* Page header */}
-        <div
-          className="pt-32 pb-16 md:pt-40 md:pb-24"
-          style={{
-            background:
-              "radial-gradient(1100px 420px at 12% -10%, rgba(67,56,202,.35), transparent 70%), radial-gradient(700px 300px at 92% 0%, rgba(124,58,237,.22), transparent 70%)",
-          }}
-        >
-          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-            <div className="flex flex-col gap-5 max-w-[780px]">
-              <div className="flex items-center gap-2.5 font-mono text-[12.5px] tracking-[0.2em] uppercase text-cyan-400">
-                <span className="block w-[22px] h-px bg-cyan-400" />
-                Portfolyo
-              </div>
-              <h1
-                className="m-0 font-extrabold text-[40px] md:text-[76px] leading-[1.02] tracking-[-0.035em] text-white"
-                style={{
-                  fontFamily: "var(--font-plus-jakarta), system-ui, sans-serif",
-                }}
-              >
-                Projelerimiz
-              </h1>
-              <p className="m-0 text-[15.5px] md:text-[19px] leading-[1.65] text-slate-400 max-w-[620px] text-pretty">
-                Kendi ürünlerimiz ve birlikte çalıştığımız markalar için
-                kurduğumuz platformlar. Hepsi yayında ya da yayına hazırlanıyor
-                — vitrinde yalnızca gerçekten yaptığımız işler var.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Showcase: featured → pair → reversed featured */}
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pb-24 md:pb-32">
-          <div className="flex flex-col gap-5 md:gap-10">
-            <WebProjectCard project={featured} index={0} layout="split" />
-
-            <div className="grid lg:grid-cols-2 gap-5 md:gap-10">
-              <WebProjectCard project={pairLeft} index={1} />
-              <WebProjectCard project={pairRight} index={2} />
-            </div>
-
-            {rest.map((project, i) => (
-              <WebProjectCard
-                key={project.id}
-                project={project}
-                index={3 + i}
-                layout="reversed"
+    <article id={work.id} className="grid scroll-mt-24 items-end gap-x-12 gap-y-7 lg:grid-cols-12">
+      <div className={`lg:col-span-7 ${flip ? "lg:order-2 lg:col-start-6" : ""}`}>
+        {single ? (
+          <Image
+            src={work.images[0]}
+            alt={`${work.name} sitesinin ekran görüntüsü`}
+            width={1440}
+            height={1100}
+            sizes="(min-width:1024px) 56vw, 92vw"
+            preload={first}
+            className="h-auto w-full"
+          />
+        ) : (
+          <div className="grid grid-cols-3 gap-3 sm:gap-5">
+            {work.images.map((src, i) => (
+              <Image
+                key={src}
+                src={src}
+                alt={`${work.name}, ${i + 1}. ekran`}
+                width={600}
+                height={1300}
+                sizes="(min-width:1024px) 18vw, 30vw"
+                className="h-auto w-full rounded-[clamp(8px,1.4vw,22px)]"
               />
             ))}
           </div>
+        )}
+      </div>
+      <div className={`lg:row-start-1 ${flip ? "lg:order-1 lg:col-span-4 lg:col-start-1" : "lg:col-span-4 lg:col-start-9"}`}>
+        <h3 className="text-balance font-heading text-[2.25rem] font-bold leading-[1] tracking-[-0.022em] lg:text-[clamp(2.4rem,3.4vw,3.5rem)]">{work.name}</h3>
+        <p className="mt-2 text-[1.0625rem] text-cream/70">{work.kind}</p>
+        <p className="mt-4 text-pretty text-[1.125rem] leading-[1.55]">{work.description}</p>
+        {work.link && (
+          <a href={work.link.url} target="_blank" rel="noopener noreferrer" className="line-link mt-2">
+            {work.link.label}
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
 
-          {/* Bottom CTA */}
-          <div className="mt-20 md:mt-24 text-center">
-            <p className="text-sm text-slate-500 mb-4">
-              Kendi projeniz için bir şeyler yapalım mı?
-            </p>
-            <Link
-              href="/iletisim"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-white transition-colors border-b border-white/30 hover:border-white pb-0.5"
-            >
-              Bize Ulaşın
-            </Link>
-          </div>
+export default function WebProjelerimizPage(): React.ReactElement {
+  return (
+    <>
+      <Navbar />
+      <main className="bg-night">
+        <header className="px-6 pt-36 sm:px-10 lg:px-16 lg:pt-52">
+          <h1 className="font-heading text-[clamp(2.9rem,8.4vw,7.5rem)] font-bold leading-[0.96] tracking-[-0.03em]">İşlerimiz</h1>
+          <p className="mt-7 max-w-[34rem] text-pretty text-[1.3125rem] leading-[1.45] md:text-[1.5rem]">
+            Müşterilerimiz için yaptığımız işler ve kendi ürünlerimiz.
+          </p>
+        </header>
+        {groups.map((g, gi) => (
+          <section key={g.title} aria-labelledby={`grup-${gi}`} className="px-6 pt-24 sm:px-10 lg:px-16 lg:pt-36">
+            <h2 id={`grup-${gi}`} className="border-t border-cream/30 pt-6 font-heading text-[1.75rem] font-bold tracking-[-0.015em] text-cream/80">
+              {g.title}
+            </h2>
+            <div className="mt-10 space-y-24 lg:mt-14 lg:space-y-40">
+              {g.works.map((w, i) => (
+                <WorkRow key={w.id} work={w} flip={i % 2 === 1} first={gi === 0 && i === 0} />
+              ))}
+            </div>
+          </section>
+        ))}
+        <div className="pt-16 lg:pt-28">
+          <Closing>Aklınızdaki işi bize anlatın.</Closing>
         </div>
       </main>
-
       <Footer />
-    </div>
+    </>
   );
 }

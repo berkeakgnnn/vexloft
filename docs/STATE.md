@@ -2,14 +2,13 @@
 
 > Bu dosya her session sonunda **üstüne yazılır**. Tarihçe için `JOURNAL.md`.
 
-**19 Ekim 2026 · `main` · canlı: https://www.vexloft.com (Vercel, proje `heronnn9s-projects/vexloft`)**
+**29 Aralık 2026 · `main` · canlı: https://www.vexloft.com (Vercel, proje `heronnn9s-projects/vexloft`)**
 
 ## Çalışan neler
 
-- **Ana sayfa** (`app/page.tsx` + `components/home/`) — dönen proje vitrini
-  (hero), kaydırmalı proje sahnesi, hizmetler, istatistik, CTA. Projeler
-  `components/home/projects.ts`'ten; her biri masaüstü + mobil site görüntüsüyle
-  (`public/showcase/`) eşit ağırlıkta.
+- **Ana sayfa** (`app/page.tsx` + `components/night/`): tek yer, bir gece. Beş
+  sahne (giriş, işler, filmler, hizmetler, bize yazın) tek kesintisiz resmin
+  içinde. Nasıl kurulduğu `CLAUDE.md` içinde.
 - **Projelerimiz** (`/web-projelerimiz`) — tarayıcı / telefon üçlüsü / fotoğraf
   çerçeveleri.
 - **Vexloft Data** (`/data`), `/hizmetler`, `/hakkimizda`, `/iletisim`,
@@ -48,13 +47,16 @@
 - [ ] GA'da `generate_lead` ve `contact_email_click` ilk veri gelince
       Yönetici → Etkinlikler'de yıldızla "Önemli etkinlik" yapılmalı (GA4 yeni
       arayüzü, hiç görülmemiş bir etkinliği önceden işaretletmiyor).
-- [ ] Zamlandı yayına çıkınca kartın `href`'i App Store linkiyle değişmeli.
-- [ ] Test altyapısı yok.
+- [ ] Test altyapısı yok. Ana sayfa elle denenir: dört ekran hali, form sahte cevapla.
+- [ ] Yeni ana sayfa gerçek bir telefonda denenmedi, yalnız telefon boyutundaki tarayıcıda.
+- [ ] 5Clues dosyaları yayına girince `components/home/projects.ts` ve
+      `/web-projelerimiz` metinlerinden "hazırlanıyor" çıkmalı.
 
 ## Bir sonraki somut adım
 
-1. 1-2 hafta sonra Search Console → Sayfa sayısı / Performans raporlarına bak;
-   indekslenmeyen sayfa varsa nedenine göre düzelt.
+1. Yeni ana sayfaya gerçek bir iPhone ve Android telefonda bak.
+2. Search Console → Sayfa sayısı / Performans raporlarına bak; indekslenmeyen
+   sayfa varsa nedenine göre düzelt.
 
 ## Aktif tuzaklar
 

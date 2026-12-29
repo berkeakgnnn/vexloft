@@ -1,216 +1,89 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/metadata";
-import Image from "next/image";
-import Link from "next/link";
-import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { AnimateOnScroll } from "@/components/shared/animate-on-scroll";
+import { Navbar } from "@/components/layout/navbar";
+import { Closing } from "@/components/shared/closing";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata(
   "Hizmetler",
-  "Mobil uygulama, web platformu, e-ticaret, QR menü, CRM ve API altyapı hizmetleri. Tasarımdan yayına uçtan uca geliştirme.",
+  "Web sitesi, e-ticaret, QR menü, mobil uygulama, mobil oyun, kısa film, yönetim paneli ve API. Tasarımdan yayına kadar aynı ekip.",
   "/hizmetler",
 );
 
-interface ServiceChips {
-  title: string;
-  description: string;
-  chips: string[];
+interface Service {
+  name: string;
+  text: string;
+  includes: string;
 }
 
-const eticaret: ServiceChips = {
-  title: "E-Ticaret Çözümleri",
-  description:
-    "Online mağaza kurulumundan ödeme ve kargo entegrasyonlarına, satışa hazır platformlar.",
-  chips: ["Ödeme Entegrasyonu", "Stok Yönetimi", "Kargo Entegrasyonu"],
-};
-
-const qrMenu: ServiceChips = {
-  title: "QR Menü Sistemleri",
-  description:
-    "Restoran, kafe ve barlar için özelleştirilebilir temalı, kolay yönetilen dijital menüler.",
-  chips: ["Tema Özelleştirme", "TR / EN", "Yönetim Paneli"],
-};
-
-const crm: ServiceChips = {
-  title: "CRM & Yönetim Panelleri",
-  description:
-    "Müşteri yönetimi, içerik yönetimi ve işinize özel dashboard çözümleri.",
-  chips: ["Rol Bazlı Yetki", "Raporlama", "Özel Dashboard"],
-};
-
-const api: ServiceChips = {
-  title: "API & Altyapı",
-  description:
-    "Ürünün görünmeyen tarafı: güvenli backend servisleri, veritabanı tasarımı ve bulut altyapısı.",
-  chips: ["REST API", "Veritabanı Tasarımı", "Bulut Altyapı", "Entegrasyonlar"],
-};
-
-function ChipList({ chips }: { chips: string[] }): React.ReactElement {
-  return (
-    <div className="flex flex-wrap gap-2">
-      {chips.map((chip) => (
-        <span
-          key={chip}
-          className="text-xs px-3 py-1.5 rounded-full bg-white/5 text-white/60 border border-white/10"
-        >
-          {chip}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function TextCell({ service }: { service: ServiceChips }): React.ReactElement {
-  return (
-    <div className="card-surface rounded-3xl p-8 h-full flex flex-col justify-between gap-8 transition-colors duration-300">
-      <div>
-        <h2
-          className="text-xl md:text-2xl font-bold text-white mb-3"
-          style={{ fontFamily: "var(--font-plus-jakarta), system-ui, sans-serif" }}
-        >
-          {service.title}
-        </h2>
-        <p className="text-base text-gray-400 leading-relaxed">
-          {service.description}
-        </p>
-      </div>
-      <ChipList chips={service.chips} />
-    </div>
-  );
-}
+const services: Service[] = [
+  {
+    name: "Web sitesi",
+    text: "Kurumsal site ya da tek sayfalık tanıtım. İçeriği kendi panelinizden değiştirirsiniz.",
+    includes: "Tasarım, yazılım, çok dil, arama motoru ayarları ve yayın",
+  },
+  {
+    name: "E-ticaret",
+    text: "Satışa hazır çevrim içi mağaza.",
+    includes: "Ödeme ve kargo bağlantıları, stok yönetimi",
+  },
+  {
+    name: "QR menü",
+    text: "Restoran, kafe ve barlar için telefonda açılan menü. Fiyatı panelden değiştirirsiniz.",
+    includes: "İşletmenize uygun tema, Türkçe ve İngilizce, yönetim paneli",
+  },
+  {
+    name: "Mobil uygulama",
+    text: "iOS ve Android için tek projede geliştiriyoruz.",
+    includes: "App Store ve Google Play başvurusu, bildirimler, abonelik, istatistik ve bakım",
+  },
+  {
+    name: "Mobil oyun",
+    text: "Birkaç dakikada oynanan telefon oyunları. Kendi oyunlarımız da App Store'da.",
+    includes: "Oyun kuralları, çizim, ses, sıralama tabloları ve mağaza yayını",
+  },
+  {
+    name: "Kısa film",
+    text: "Telefon ekranı için üç boyutlu, dikey çizgi filmler.",
+    includes: "Hikâye, karakter, çizim, kurgu ve ses",
+  },
+  {
+    name: "Yönetim paneli ve CRM",
+    text: "Müşterilerinizi, içeriğinizi ve raporlarınızı tek yerden yönettiğiniz, işinize göre yazılmış panel.",
+    includes: "Yetki ayarları, raporlama, veri ekranları",
+  },
+  {
+    name: "API ve altyapı",
+    text: "Uygulamanın görünmeyen tarafı: sunucu yazılımı, veritabanı ve bulut.",
+    includes: "REST API, veritabanı tasarımı, başka sistemlerle bağlantı",
+  },
+];
 
 export default function HizmetlerPage(): React.ReactElement {
   return (
-    <div className="noise-bg">
-      <Navbar />
-      <main
-        className="min-h-screen pt-32 pb-24"
-        style={{ backgroundColor: "#060a14" }}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Page header */}
-          <AnimateOnScroll className="mb-16 lg:mb-20">
-            <span className="inline-block text-xs font-semibold tracking-[6px] uppercase gradient-text mb-4">
-              HİZMETLER
-            </span>
-            <h1
-              className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight mb-5"
-              style={{
-                fontFamily: "var(--font-plus-jakarta), system-ui, sans-serif",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Fikirden yayına,
-              <br />
-              uçtan uca geliştirme.
-            </h1>
-            <p className="text-lg text-gray-400 max-w-xl">
-              Tasarım, geliştirme ve yayın süreçlerinin tamamını üstleniyoruz.
-              Ürününüz yayına çıktıktan sonra da yanınızdayız.
-            </p>
-          </AnimateOnScroll>
-
-          {/* Bento grid: 6 services, 6 cells */}
-          <div className="grid grid-cols-1 lg:grid-cols-6 gap-5">
-            {/* Mobil: large cell with stock photo (Unsplash) */}
-            <AnimateOnScroll className="lg:col-span-4">
-              <div className="group relative overflow-hidden rounded-3xl border border-white/10 min-h-[320px] lg:min-h-[420px] h-full">
-                <Image
-                  src="/images/hizmet-mobil.jpg"
-                  alt="Elde tutulan telefonda hava durumu ve trafik verisi gösteren bir mobil uygulama"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 66vw"
-                  className="object-cover object-[50%_40%] transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#060a14] via-[#060a14]/50 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-8">
-                  <h2
-                    className="text-2xl md:text-3xl font-extrabold text-white mb-2"
-                    style={{ fontFamily: "var(--font-plus-jakarta), system-ui, sans-serif" }}
-                  >
-                    Mobil Uygulama Geliştirme
-                  </h2>
-                  <p className="text-base text-gray-300 max-w-md">
-                    iOS ve Android için React Native uygulamalar. App Store
-                    yayını, bildirimler, abonelik ve analitik dahil.
-                  </p>
-                </div>
-              </div>
-            </AnimateOnScroll>
-
-            {/* Web: image cell with stock photo (Unsplash) */}
-            <AnimateOnScroll delay={100} className="lg:col-span-2">
-              <div className="group relative overflow-hidden rounded-3xl border border-white/10 min-h-[320px] lg:min-h-[420px] h-full">
-                <Image
-                  src="/images/hizmet-web.jpg"
-                  alt="Masada ekranında kod açık bir dizüstü bilgisayar"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#060a14] via-[#060a14]/50 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-8">
-                  <h2
-                    className="text-2xl font-extrabold text-white mb-2"
-                    style={{ fontFamily: "var(--font-plus-jakarta), system-ui, sans-serif" }}
-                  >
-                    Web Tasarım & Geliştirme
-                  </h2>
-                  <p className="text-base text-gray-300">
-                    Kurumsal site, landing page, admin panel ve dashboard.
-                  </p>
-                </div>
-              </div>
-            </AnimateOnScroll>
-
-            {/* Text cells */}
-            <AnimateOnScroll delay={100} className="lg:col-span-2">
-              <TextCell service={eticaret} />
-            </AnimateOnScroll>
-            <AnimateOnScroll delay={200} className="lg:col-span-2">
-              <TextCell service={qrMenu} />
-            </AnimateOnScroll>
-            <AnimateOnScroll delay={300} className="lg:col-span-2">
-              <TextCell service={crm} />
-            </AnimateOnScroll>
-
-            {/* API: full-width horizontal cell */}
-            <AnimateOnScroll className="lg:col-span-6">
-              <div className="card-surface rounded-3xl p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-colors duration-300">
-                <div className="max-w-xl">
-                  <h2
-                    className="text-xl md:text-2xl font-bold text-white mb-3"
-                    style={{ fontFamily: "var(--font-plus-jakarta), system-ui, sans-serif" }}
-                  >
-                    {api.title}
-                  </h2>
-                  <p className="text-base text-gray-400 leading-relaxed">
-                    {api.description}
-                  </p>
-                </div>
-                <ChipList chips={api.chips} />
-              </div>
-            </AnimateOnScroll>
+    <>
+      <Navbar tone="ink" />
+      <main>
+        <section>
+          <div className="panel pb-14 pt-36 lg:pb-28 lg:pt-52">
+          <h1 className="font-heading text-[clamp(2.9rem,8.4vw,7.5rem)] font-bold leading-[0.96] tracking-[-0.03em]">Hizmetler</h1>
+          <p className="mt-7 max-w-[34rem] text-pretty text-[1.3125rem] leading-[1.45] md:text-[1.5rem]">
+            Tasarımı, yazılımı ve yayını aynı ekip yapıyor. Yayından sonra da bakımını üstleniyoruz.
+          </p>
           </div>
-
-          {/* Bottom CTA */}
-          <AnimateOnScroll className="mt-24 text-center">
-            <p className="text-sm text-gray-400 mb-4">
-              İhtiyacınız listede yok mu? Konuşalım.
-            </p>
-            <Link
-              href="/iletisim"
-              className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-white/80 hover:text-white transition-colors border-b border-white/30 hover:border-white"
-            >
-              Bize Ulaşın
-            </Link>
-          </AnimateOnScroll>
-        </div>
+            {services.map((s) => (
+              <div key={s.name} className="panel panel-row grid gap-x-10 gap-y-3 py-9 md:grid-cols-[5fr_7fr] md:py-12">
+                <h2 className="font-heading text-[2rem] font-bold leading-none tracking-[-0.02em] md:text-[2.75rem]">{s.name}</h2>
+                <div className="max-w-[38rem]">
+                  <p className="text-pretty text-[1.1875rem] leading-[1.5] md:text-[1.3125rem]">{s.text}</p>
+                  <p className="mt-3 text-pretty text-[1.0625rem] leading-[1.5] text-ink/85">{s.includes}.</p>
+                </div>
+              </div>
+            ))}
+        </section>
+        <Closing>Listede yoksa da yazın, konuşalım.</Closing>
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

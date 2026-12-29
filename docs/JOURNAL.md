@@ -5,6 +5,30 @@
 
 ---
 
+## 2026-12-29 — Yeni site: tek yer, bir gece
+
+**Yapıldı**
+
+- Site baştan tasarlandı. Ana sayfa tek bir yerde geçen bir gece: akşamüstü giriş,
+  odada işler, binanın cephesinde filmler, şafakta hizmetler, sabah mektup.
+- Her işin kendi odası var (sekiz oda), filmler binaya ve suya yansıyor, menü ilerleyen
+  bir ay. Form boşluklu bir mektup, sepete girip yukarı çekiliyor.
+- İç sayfalar aynı renk ve yazı tipine geçti. 5Clues eklendi, Loc metni 81 il oldu.
+- `main`'deki mağaza güncellemeleri (Zamlandı, Sizzle Street, Blobs vs Humans, Hollowcall)
+  App Store'dan doğrulanıp yeni metinlere işlendi.
+
+**Öğrenilenler**
+
+- `next/image` olmadan büyük resmi kaydırma anında çözmek sayfayı 100 ile 500 ms
+  takıyordu. `createImageBitmap` ile arka planda çözülüyor, ekran kartına her karede bir
+  resim veriliyor.
+- Bir stil sınıfı ya da resim silinmeden önce bütün `app/` ve `components/` aranmalı:
+  `.panel` ve `beton.webp` iç sayfalarda da kullanılıyordu.
+- Uygulama ekranı eskir: Hollowcall odasındaki telefonda "yakında" yazıyordu, oyun yayındaydı.
+- Dört ekran hali dışında yatay tutulan telefon ve 3:2 tablet de ayrı bakılmalı (`short`, `snug`).
+
+---
+
 ## 2026-12-21 — Velora portfolyodan kaldırıldı
 
 **Yapıldı**
