@@ -28,7 +28,14 @@ export const services: Service[] = [
   {
     name: "Mobil oyun",
     text: "Oyunun kurallarını, çizimlerini, seslerini ve yazılımını hazırlıyor, oyunu mağazada yayınlıyoruz. Aşağıdakiler kendi oyunlarımız.",
-    examples: work("queenspalace", "animyst", "sizzle", "blobs", "elevatorking"),
+    examples: work(
+      "queenspalace",
+      "animyst",
+      "sizzle",
+      "blobs",
+      "elevatorking",
+      "honestgarage",
+    ),
   },
   {
     name: "Kısa film",

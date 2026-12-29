@@ -5,6 +5,23 @@
 
 ---
 
+## 2026-12-29 — Honest Garage eklendi
+
+**Yapıldı**
+
+- Fatih'in isteğiyle yeni oyun siteye girdi: projeler sayfasında kendi sitesinin
+  görüntüsüyle (`app/web-projelerimiz/page.tsx`), ana sayfada "Mobil oyun" altındaki
+  adların sonunda (`components/home/projects.ts`, `components/home/services.ts`).
+  Kendi odası yok.
+- Geniş ekran, tablet, dikey ve yatay telefonda bakıldı.
+
+**Öğrenilenler**
+
+- `showcaseProjects` listesine eklenen iş ana sayfada kendiliğinden görünmez. Ana sayfa
+  yalnız `ROOMS` içindeki sekiz işi ve hizmetlerin altındaki adları gösterir.
+
+---
+
 ## 2026-12-29 — Yeni site: tek yer, bir gece
 
 **Yapıldı**

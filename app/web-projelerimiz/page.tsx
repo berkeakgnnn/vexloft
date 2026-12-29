@@ -185,6 +185,15 @@ const groups: { title: string; works: Work[] }[] = [
         images: ["/projects/elevatorking-site.jpg"],
       },
       {
+        id: "honestgarage",
+        name: "Honest Garage",
+        kind: "iOS ve Android oyun, hazırlanıyor",
+        description:
+          "Üç boyutlu tamirhane oyunu. Müşteri gelmeyince kazaları siz çıkarıyorsunuz: oyuncak arabayı geri çekip trafiğe bırakıyor, ezilenleri tamir edip faturayı kesiyorsunuz. Eksik tekerleğin yerine mantar da takabiliyorsunuz, o araba sonra yine trafiğe çıkıyor. On dilde. İlk kazayı sitesinde tarayıcıdan çıkarabilirsiniz.",
+        link: site("honestgarage.vexloft.com"),
+        images: ["/projects/honestgarage-site.jpg"],
+      },
+      {
         id: "astra",
         name: "ASTRA",
         kind: "iOS ve Android oyun, hazırlanıyor",

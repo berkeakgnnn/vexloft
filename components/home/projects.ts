@@ -109,6 +109,13 @@ export const showcaseProjects: ShowcaseProject[] = [
     "https://elevatorking.vexloft.com",
   ),
   project(
+    "honestgarage",
+    "Honest Garage",
+    "Mobil oyun",
+    "Kimsenin uğramadığı bir tamirhane. Müşteriyi siz yapıyorsunuz: oyuncak arabayı geri çekip trafiğe bırakıyor, ezilenleri tamir edip faturayı kesiyorsunuz. App Store ve Google Play'e hazırlanıyor.",
+    "https://honestgarage.vexloft.com",
+  ),
+  project(
     "astra",
     "ASTRA",
     "Mobil oyun",
